@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="ru">
 <head>
     <link rel="stylesheet" href="12.css">
@@ -8,61 +8,7 @@
 </head>
 <body>
 
-<!-- БОКОВАЯ ПАНЕЛЬ -->
-<div class="sidebar" id="sidebar">
-    <div class="sidebar-header">
-        <h3>C#</h3>
-        <p>Коротко о главном</p>
-    </div>
-    <div class="sidebar-nav">
-        <div class="nav-group">
-            <div class="nav-group-title">Основное</div>
-            <div class="nav-item">
-                <a href="index.html">
-                    <span class="nav-icon">🏠</span>
-                    <span>Главная</span>
-                </a>
-            </div>
-        </div>
-        <div class="nav-group">
-            <div class="nav-group-title">Консультации</div>
-            <div class="nav-item">
-                <a href="1.html"><span class="nav-icon">1</span><span>Консультация 1</span></a>
-            </div>
-            <div class="nav-item">
-                <a href="2.html"><span class="nav-icon">2</span><span>Консультация 2</span></a>
-            </div>
-            <div class="nav-item">
-                <a href="3.html"><span class="nav-icon">3</span><span>Консультация 3</span></a>
-            </div>
-            <div class="nav-item">
-                <a href="4.html"><span class="nav-icon">4</span><span>Консультация 4</span></a>
-            </div>
-            <div class="nav-item">
-                <a href="5.html"><span class="nav-icon">5</span><span>Консультация 5</span></a>
-            </div>
-            <div class="nav-item">
-                <a href="6.html"><span class="nav-icon">6</span><span>Консультация 6</span></a>
-            </div>
-            <div class="nav-item active">
-                <a href="7.html"><span class="nav-icon">7</span><span>Консультация 7</span></a>
-            </div>
-            <div class="nav-item">
-                <a href="8.html"><span class="nav-icon">8</span><span>Консультация 8</span></a>
-            </div>
-            <div class="nav-item">
-                <a href="9.html"><span class="nav-icon">9</span><span>Консультация 9</span></a>
-            </div>
-            <div class="nav-item">
-                <a href="10.html"><span class="nav-icon">10</span><span>Консультация 10</span></a>
-            </div>
-        </div>
-    </div>
-</div>
-
-<div class="mobile-menu-btn" onclick="document.getElementById('sidebar').classList.toggle('open')">
-    ☰ Меню
-</div>
+<div id="sidebar-root"></div>
 
 <!-- ОСНОВНОЙ КОНТЕНТ -->
 <div class="main-content">
@@ -220,7 +166,7 @@
         <ul class="feature-list">
             <li><strong>Указание</strong><span><code>ref</code>/<code>out</code> указываются и при объявлении, и при вызове (<code>Increment(ref n)</code>, <code>TryDivide(..., out int res)</code>)</span></li>
             <li><strong>Объявление в вызове</strong><span><code>out</code>-параметр можно объявить прямо в вызове (<code>out int res</code>) — C# 7+</span></li>
-            <li><strong>Читаемость</strong><span><code>ref</code>/<code>out</code> — мощный инструмент, но злоупотребление ухудшает читаемость; если метод возвращает несколько значений, часто лучше вернуть кортеж (<code>(int min, int max)</code>) (упомянуть, не углубляться)</span></li>
+            <li><strong>Читаемость</strong><span><code>ref</code>/<code>out</code> — мощный инструмент, но злоупотребление ухудшает читаемость; если метод возвращает несколько значений, используйте <code>out</code>-параметры, как это делает <code>int.TryParse</code>.</span></li>
         </ul>
     </div>
 
@@ -272,9 +218,20 @@
     <div class="card">
         <h2>8. Перегрузка методов</h2>
         <p><strong>Перегрузка</strong> (<em>overload</em>) — несколько методов с одним именем, но разными сигнатурами (типами/количеством параметров):</p>
-        <div class="code-block"><span class="kw">static</span> <span class="kw">int</span> <span class="fn">Max</span>(<span class="kw">int</span> a, <span class="kw">int</span> b) =&gt; a &gt; b ? a : b;
-<span class="kw">static</span> <span class="kw">double</span> <span class="fn">Max</span>(<span class="kw">double</span> a, <span class="kw">double</span> b) =&gt; a &gt; b ? a : b;
-<span class="kw">static</span> <span class="kw">int</span> <span class="fn">Max</span>(<span class="kw">int</span> a, <span class="kw">int</span> b, <span class="kw">int</span> c) =&gt; <span class="fn">Max</span>(<span class="fn">Max</span>(a, b), c);</div>
+        <div class="code-block"><span class="kw">static</span> <span class="kw">int</span> <span class="fn">Max</span>(<span class="kw">int</span> a, <span class="kw">int</span> b)
+{
+    <span class="kw">return</span> a &gt; b ? a : b;
+}
+
+<span class="kw">static</span> <span class="kw">double</span> <span class="fn">Max</span>(<span class="kw">double</span> a, <span class="kw">double</span> b)
+{
+    <span class="kw">return</span> a &gt; b ? a : b;
+}
+
+<span class="kw">static</span> <span class="kw">int</span> <span class="fn">Max</span>(<span class="kw">int</span> a, <span class="kw">int</span> b, <span class="kw">int</span> c)
+{
+    <span class="kw">return</span> <span class="fn">Max</span>(<span class="fn">Max</span>(a, b), c);
+}</div>
 
         <p style="margin-top:0.75rem;">Компилятор выбирает подходящую версию по аргументам. <strong>Правила:</strong></p>
         <ul class="feature-list">
@@ -344,7 +301,7 @@
                     <li><strong>5</strong><span>Метод <code>Sum(params int[])</code> и вызов с разным числом аргументов.</span></li>
                     <li><strong>6</strong><span>Перегрузки <code>Max(int,int)</code>, <code>Max(double,double)</code>, <code>Max(int,int,int)</code>; проверить, какая версия вызывается.</span></li>
                     <li><strong>7</strong><span>Рекурсивный <code>Factorial</code> и рекурсивная <code>SumOfDigits(int)</code>; сравнить с итеративной версией.</span></li>
-                    <li><strong>8</strong><span>Разбить одну из задач темы 5 (например, «угадай число») на методы: <code>GenerateNumber</code>, <code>ReadGuess</code>, <code>CheckGuess</code>.</span></li>
+                    <li><strong>8</strong><span>Разбить задачу «Калькулятор» из темы 4 на методы: <code>ReadNumber</code>, <code>Calculate</code>, <code>PrintResult</code>; проверить, как изменилась читаемость.</span></li>
                 </ul>
             </div>
         </div>
@@ -379,12 +336,21 @@
         </div>
     </div>
 
+    <div class="card">
+        <h2>Навигация</h2>
+        <div style="margin-top: 1rem; display:flex; gap: 0.8rem; flex-wrap: wrap;">
+            <a class="wiki-link" href="index.html">← На главную</a>
+            <a class="wiki-link" href="6.html" style="background:#2f2f3d; border:1px solid #3e3e52;">← Предыдущая</a>
+            <a class="wiki-link" href="8.html" style="background:#2f2f3d; border:1px solid #3e3e52;">Следующая консультация →</a>
+        </div>
+    </div>
+
     <div class="footer">
         Консультация 7 — Методы и параметры
     </div>
 
 </div>
 
-<script src="script.js"></script>
+<script src="sidebar.js"></script>
 </body>
 </html>

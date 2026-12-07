@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="ru">
 <head>
     <link rel="stylesheet" href="12.css">
@@ -8,61 +8,7 @@
 </head>
 <body>
 
-<!-- БОКОВАЯ ПАНЕЛЬ -->
-<div class="sidebar" id="sidebar">
-    <div class="sidebar-header">
-        <h3>C#</h3>
-        <p>Коротко о главном</p>
-    </div>
-    <div class="sidebar-nav">
-        <div class="nav-group">
-            <div class="nav-group-title">Основное</div>
-            <div class="nav-item">
-                <a href="index.html">
-                    <span class="nav-icon">🏠</span>
-                    <span>Главная</span>
-                </a>
-            </div>
-        </div>
-        <div class="nav-group">
-            <div class="nav-group-title">Консультации</div>
-            <div class="nav-item">
-                <a href="1.html"><span class="nav-icon">1</span><span>Консультация 1</span></a>
-            </div>
-            <div class="nav-item">
-                <a href="2.html"><span class="nav-icon">2</span><span>Консультация 2</span></a>
-            </div>
-            <div class="nav-item">
-                <a href="3.html"><span class="nav-icon">3</span><span>Консультация 3</span></a>
-            </div>
-            <div class="nav-item">
-                <a href="4.html"><span class="nav-icon">4</span><span>Консультация 4</span></a>
-            </div>
-            <div class="nav-item active">
-                <a href="5.html"><span class="nav-icon">5</span><span>Консультация 5</span></a>
-            </div>
-            <div class="nav-item">
-                <a href="6.html"><span class="nav-icon">6</span><span>Консультация 6</span></a>
-            </div>
-            <div class="nav-item">
-                <a href="7.html"><span class="nav-icon">7</span><span>Консультация 7</span></a>
-            </div>
-            <div class="nav-item">
-                <a href="8.html"><span class="nav-icon">8</span><span>Консультация 8</span></a>
-            </div>
-            <div class="nav-item">
-                <a href="9.html"><span class="nav-icon">9</span><span>Консультация 9</span></a>
-            </div>
-            <div class="nav-item">
-                <a href="10.html"><span class="nav-icon">10</span><span>Консультация 10</span></a>
-            </div>
-        </div>
-    </div>
-</div>
-
-<div class="mobile-menu-btn" onclick="document.getElementById('sidebar').classList.toggle('open')">
-    ☰ Меню
-</div>
+<div id="sidebar-root"></div>
 
 <!-- ОСНОВНОЙ КОНТЕНТ -->
 <div class="main-content">
@@ -82,7 +28,7 @@
             <li><strong>Понимать</strong><span>разницу между циклами с предусловием и постусловием</span></li>
             <li><strong>Уметь</strong><span>применять <code>break</code> и <code>continue</code> осознанно</span></li>
             <li><strong>Уметь</strong><span>писать вложенные циклы и выбирать подходящий цикл под задачу</span></li>
-            <li><strong>Видеть</strong><span>типичные ошибки: бесконечный цикл, выход за границы массива, «на единицу»</span></li>
+            <li><strong>Видеть</strong><span>типичные ошибки: бесконечный цикл, «на единицу», неверное условие</span></li>
         </ul>
     </div>
 
@@ -120,17 +66,17 @@
 
         <p style="margin-top:0.75rem;"><strong>Варианты:</strong></p>
         <ul class="feature-list">
-            <li><strong>Обратный отсчёт</strong><span><code>for (int i = 5; i &gt; 0; i--);</code></span></li>
-            <li><strong>Шаг больше 1</strong><span><code>for (int i = 0; i &lt; 10; i += 2);</code></span></li>
-            <li><strong>Несколько переменных</strong><span><code>for (int i = 0, j = 10; i &lt; j; i++, j--);</code></span></li>
+            <li><strong>Обратный отсчёт</strong><span><code>for (int i = 5; i &gt; 0; i--) Console.WriteLine(i);</code></span></li>
+            <li><strong>Шаг больше 1</strong><span><code>for (int i = 0; i &lt; 10; i += 2) Console.WriteLine(i);</code></span></li>
+            <li><strong>Несколько переменных</strong><span><code>for (int i = 0, j = 10; i &lt; j; i++, j--) Console.WriteLine($"i={i}, j={j}");</code></span></li>
             <li><strong>Бесконечный</strong><span><code>for (;;) { ... }</code> — с явным <code>break</code> внутри (см. раздел 5)</span></li>
         </ul>
 
         <div class="quote-block">
-            <strong>Важно:</strong> переменная <code>i</code> существует только внутри цикла (область видимости — тело цикла). Это защищает от случайного использования счётчика после выхода.
+            <strong>Важно:</strong> переменная <code>i</code> видна внутри всего <code>for</code> — в условии, шаге и теле, — но не после выхода из цикла. Это защищает от случайного использования счётчика после завершения.
         </div>
         <div class="quote-block">
-            <strong>Типичная ловушка — «на единицу»:</strong> <code>i &lt;= arr.Length</code> вместо <code>i &lt; arr.Length</code> даёт выход за границы. Проговорить на конкретном примере.
+            <strong>Типичная ловушка — «на единицу»:</strong> при обходе пяти значений пишут <code>i &lt;= 5</code> вместо <code>i &lt; 5</code> и получают лишнюю итерацию. Проговорить на конкретном примере.
         </div>
     </div>
 
@@ -215,7 +161,7 @@
 {
     <span class="kw">for</span> (<span class="kw">int</span> j = <span class="num">1</span>; j &lt;= <span class="num">3</span>; j++)
     {
-        <span class="type">Console</span>.<span class="fn">Write</span>($<span class="str">"{i * j,4}"</span>);
+        <span class="type">Console</span>.<span class="fn">Write</span>($<span class="str">"{i * j}\t"</span>);
     }
     <span class="type">Console</span>.<span class="fn">WriteLine</span>();
 }</div>
@@ -227,14 +173,15 @@
             <li><strong>break</strong><span>во внутреннем цикле выходит только из него, внешний продолжается. Если нужен выход из обоих — используют флаг, <code>goto</code> (не рекомендуем) или вынесение в метод с <code>return</code></span></li>
         </ul>
 
-        <p style="margin-top:0.75rem;"><strong>Пример с флагом:</strong></p>
+        <p style="margin-top:0.75rem;"><strong>Пример с флагом:</strong> ищем пару чисел, произведение которых равно 12:</p>
         <div class="code-block"><span class="kw">bool</span> found = <span class="kw">false</span>;
-<span class="kw">for</span> (<span class="kw">int</span> i = <span class="num">0</span>; i &lt; n &amp;&amp; !found; i++)
+<span class="kw">for</span> (<span class="kw">int</span> i = <span class="num">1</span>; i &lt;= <span class="num">10</span> &amp;&amp; !found; i++)
 {
-    <span class="kw">for</span> (<span class="kw">int</span> j = <span class="num">0</span>; j &lt; m; j++)
+    <span class="kw">for</span> (<span class="kw">int</span> j = <span class="num">1</span>; j &lt;= <span class="num">10</span>; j++)
     {
-        <span class="kw">if</span> (matrix[i, j] == target)
+        <span class="kw">if</span> (i * j == <span class="num">12</span>)
         {
+            <span class="type">Console</span>.<span class="fn">WriteLine</span>($<span class="str">"{i} × {j} = 12"</span>);
             found = <span class="kw">true</span>;
             <span class="kw">break</span>; <span class="cmt">// выходим из внутреннего</span>
         }
@@ -245,17 +192,16 @@
     <!-- 7. FOREACH -->
     <div class="card">
         <h2>7. Цикл foreach</h2>
-        <p>Специальный цикл для перебора элементов коллекции (массива, списка, строки):</p>
-        <div class="code-block"><span class="kw">int</span>[] numbers = { <span class="num">10</span>, <span class="num">20</span>, <span class="num">30</span> };
-<span class="kw">foreach</span> (<span class="kw">int</span> n <span class="kw">in</span> numbers)
+        <p>Специальный цикл для перебора элементов коллекции. Начнём со строки, а массивы и списки подробно разберём в теме 6:</p>
+        <div class="code-block"><span class="kw">foreach</span> (<span class="kw">char</span> c <span class="kw">in</span> <span class="str">"abc"</span>)
 {
-    <span class="type">Console</span>.<span class="fn">WriteLine</span>(n);
+    <span class="type">Console</span>.<span class="fn">WriteLine</span>(c);
 }</div>
 
         <p style="margin-top:0.75rem;"><strong>Особенности:</strong></p>
         <ul class="feature-list">
             <li><strong>Индексы</strong><span>не нужно думать об индексах и границах — идеален, когда нужны все элементы по порядку</span></li>
-            <li><strong>Копия</strong><span>переменная цикла — копия элемента; менять её бессмысленно (<code>n = 0</code> не изменит массив)</span></li>
+            <li><strong>Только чтение</strong><span>переменная цикла доступна только для чтения: <code>c = 'x';</code> внутри <code>foreach</code> — ошибка компиляции (CS1656). Для изменения элементов нужен <code>for</code> по индексу</span></li>
             <li><strong>Изменение коллекции</strong><span>нельзя изменить коллекцию во время перебора (добавить/удалить элемент) — будет исключение</span></li>
             <li><strong>Индекс</strong><span>если нужен индекс или нужно пропускать элементы — берите <code>for</code></span></li>
         </ul>
@@ -290,15 +236,15 @@
                 <ul class="feature-list">
                     <li><strong>1</strong><span>Вывести числа от 1 до 10 через <code>for</code>, затем от 10 до 1, затем только чётные.</span></li>
                     <li><strong>2</strong><span>Посчитать сумму чисел от 1 до N (N вводит пользователь) — через <code>for</code> и через <code>while</code>, сравнить.</span></li>
-                    <li><strong>3</strong><span>Таблица умножения 1–9 через вложенные циклы с выравниванием (<code>{x,4}</code>).</span></li>
+                    <li><strong>3</strong><span>Таблица умножения 1–9 через вложенные циклы, вывод через <code>\t</code>.</span></li>
                     <li><strong>4</strong><span>Запрашивать у пользователя числа, пока не введён 0; посчитать сумму и количество (цикл + <code>break</code>).</span></li>
                 </ul>
             </div>
             <div>
                 <ul class="feature-list">
-                    <li><strong>5</strong><span>«Угадай число»: программа загадывает число, пользователь вводит, программа подсказывает «больше/меньше», пока не угадано; посчитать число попыток (<code>do-while</code> или <code>while (true)</code>).</span></li>
+                    <li><strong>5</strong><span>«Угадай число»: число задаётся в коде заранее, пользователь вводит, программа подсказывает «больше/меньше», пока не угадано; посчитать число попыток (<code>do-while</code> или <code>while (true)</code>).</span></li>
                     <li><strong>6</strong><span>Найти первое число от 1 до 100, которое делится на 7 и на 9 одновременно (<code>for</code> + <code>break</code>).</span></li>
-                    <li><strong>7</strong><span>Перебрать массив строк через <code>foreach</code> и вывести только те, что длиннее 3 символов (<code>continue</code> или <code>if</code>).</span></li>
+                    <li><strong>7</strong><span>Запрашивать слова в цикле, пока не введено «стоп»; выводить только те, что длиннее 3 символов (<code>continue</code> или <code>if</code>).</span></li>
                     <li><strong>8</strong><span>Вывести «ёлочку» из <code>*</code> высотой N через вложенные циклы.</span></li>
                 </ul>
             </div>
@@ -310,15 +256,15 @@
         <h2>10. Типичные ошибки и вопросы новичков</h2>
         <ul class="feature-list">
             <li><strong>Бесконечный цикл</strong><span>забыли изменить счётчик (<code>i++</code>), неверное условие, <code>while (true)</code> без <code>break</code>.</span></li>
-            <li><strong>«На единицу»</strong><span><code>i &lt;= arr.Length</code> → выход за границы; <code>i &lt; arr.Length</code> — правильно.</span></li>
-            <li><strong>Изменение коллекции</strong><span>в <code>foreach</code> — исключение <code>InvalidOperationException</code>.</span></li>
-            <li><strong>Изменение через foreach</strong><span>попытка изменить элемент через переменную <code>foreach</code> — не влияет на коллекцию.</span></li>
+            <li><strong>«На единицу»</strong><span>при обходе пяти значений <code>i &lt;= 5</code> даёт лишнюю итерацию, а <code>i &lt; 5</code> — правильные пять.</span></li>
+            <li><strong>Изменение коллекции</strong><span>нельзя добавлять/удалять элементы во время перебора в <code>foreach</code> — будет исключение <code>InvalidOperationException</code>.</span></li>
+            <li><strong>Изменение через foreach</strong><span>переменная <code>foreach</code> доступна только для чтения: присваивание ей — ошибка компиляции CS1656, а не «тихое» изменение.</span></li>
             <li><strong>break во вложенном</strong><span>выходит только из внутреннего; новички ждут выхода из обоих.</span></li>
-            <li><strong>continue в do-while</strong><span>не пропускает проверку условия (в отличие от <code>while</code>); редкий, но коварный случай.</span></li>
+            <li><strong>continue в do-while</strong><span>пропускает остаток тела и переходит к проверке условия — так же, как в <code>while</code>. В <code>for</code> перед проверкой ещё выполняется шаг.</span></li>
             <li><strong>while и do-while</strong><span>путаница — «а если условие сразу ложно?».</span></li>
-            <li><strong>Счётчик вне цикла</strong><span>но используется после — область видимости и неинициализированные переменные.</span></li>
+            <li><strong>Счётчик вне цикла</strong><span>переменная, объявленная в <code>for</code>, после цикла недоступна; объявляйте счётчик заранее, если он нужен дальше.</span></li>
             <li><strong>for с double</strong><span><code>for (double d = 0; d != 1; d += 0.1)</code> может не завершиться; для счётчиков — целые.</span></li>
-            <li><strong>Глубокая вложенность</strong><span>3+ уровня циклов плохо читаются, стоит выносить во вспомогательные методы.</span></li>
+            <li><strong>Глубокая вложенность</strong><span>3+ уровня циклов плохо читаются; структуру стоит упрощать (а позже — выносить в методы, тема 7).</span></li>
         </ul>
     </div>
 
@@ -326,9 +272,18 @@
     <div class="card">
         <h2>11. Итоги и что дальше</h2>
         <p><strong>Вывод:</strong> освоили четыре вида циклов, научились выбирать подходящий, применять <code>break</code>/<code>continue</code>, писать вложенные циклы и перебирать коллекции через <code>foreach</code>. Главные навыки — не допускать бесконечных циклов и «на единицу».</p>
--
+
         <div class="quote-block">
             <strong>Следующая консультация</strong> — массивы и базовые коллекции (<code>List&lt;T&gt;</code>, <code>Dictionary&lt;TKey,TValue&gt;</code>).
+        </div>
+    </div>
+
+    <div class="card">
+        <h2>Навигация</h2>
+        <div style="margin-top: 1rem; display:flex; gap: 0.8rem; flex-wrap: wrap;">
+            <a class="wiki-link" href="index.html">← На главную</a>
+            <a class="wiki-link" href="4.html" style="background:#2f2f3d; border:1px solid #3e3e52;">← Предыдущая</a>
+            <a class="wiki-link" href="6.html" style="background:#2f2f3d; border:1px solid #3e3e52;">Следующая консультация →</a>
         </div>
     </div>
 
@@ -338,6 +293,6 @@
 
 </div>
 
-<script src="script.js"></script>
+<script src="sidebar.js"></script>
 </body>
 </html>

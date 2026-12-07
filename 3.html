@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="ru">
 <head>
     <link rel="stylesheet" href="12.css">
@@ -8,90 +8,7 @@
 </head>
 <body>
 
-<div class="sidebar" id="sidebar">
-    <div class="sidebar-header">
-        <h3>C#</h3>
-        <p>Коротко о главном</p>
-    </div>
-    <div class="sidebar-nav">
-        <div class="nav-group">
-            <div class="nav-group-title">Основное</div>
-            <div class="nav-item">
-                <a href="index.html">
-                    <span class="nav-icon">🏠</span>
-                    <span>Главная</span>
-                </a>
-            </div>
-        </div>
-        <div class="nav-group">
-            <div class="nav-group-title">Консультации</div>
-            <div class="nav-item">
-                <a href="1.html">
-                    <span class="nav-icon">1</span>
-                    <span>Консультация 1</span>
-                </a>
-            </div>
-            <div class="nav-item">
-                <a href="2.html">
-                    <span class="nav-icon">2</span>
-                    <span>Консультация 2</span>
-                </a>
-            </div>
-            <div class="nav-item">
-                <a href="3.html">
-                    <span class="nav-icon">3</span>
-                    <span>Консультация 3</span>
-                </a>
-            </div>
-            <div class="nav-item">
-                <a href="4.html">
-                    <span class="nav-icon">4</span>
-                    <span>Консультация 4</span>
-                </a>
-            </div>
-            <div class="nav-item">
-                <a href="5.html">
-                    <span class="nav-icon">5</span>
-                    <span>Консультация 5</span>
-                </a>
-            </div>
-            <div class="nav-item">
-                <a href="6.html">
-                    <span class="nav-icon">6</span>
-                    <span>Консультация 6</span>
-                </a>
-            </div>
-            <div class="nav-item">
-                <a href="7.html">
-                    <span class="nav-icon">7</span>
-                    <span>Консультация 7</span>
-                </a>
-            </div>
-            <div class="nav-item">
-                <a href="8.html">
-                    <span class="nav-icon">8</span>
-                    <span>Консультация 8</span>
-                </a>
-            </div>
-            <div class="nav-item">
-                <a href="9.html">
-                    <span class="nav-icon">9</span>
-                    <span>Консультация 9</span>
-                </a>
-            </div>
-            <div class="nav-item">
-                <a href="10.html">
-                    <span class="nav-icon">10</span>
-                    <span>Консультация 10</span>
-                </a>
-            </div>
-        </div>
-    </div>
-</div>
-
-<div class="mobile-menu-btn" onclick="document.getElementById('sidebar').classList.toggle('open')">
-    ☰ Меню
-</div>
+<div id="sidebar-root"></div>
 
 <!-- ОСНОВНОЙ КОНТЕНТ -->
 <div class="main-content">
@@ -119,7 +36,7 @@
     <div class="card">
         <h2>1. Выражение и оператор</h2>
         <p><strong>Выражение</strong> — конструкция, которая вычисляется в значение: <code>2 + 3</code>, <code>x * y</code>, <code>name.Length</code>. У выражения есть результат и тип.</p>
-        <p style="margin-top:0.75rem;"><strong>Оператор</strong> (инструкция, <em>statement</em>) — законченное действие, обычно завершается <code>;</code>: <code>int x = 5;</code>, <code>Console.WriteLine(x);</code>. Выражение может быть частью оператора.</p>
+        <p style="margin-top:0.75rem;"><strong>Инструкция</strong> (<em>statement</em>) — законченное действие, обычно завершается <code>;</code>: <code>int x = 5;</code>, <code>Console.WriteLine(x);</code>. <strong>Оператор</strong> (<em>operator</em>) — знак действия над операндами: <code>+</code>, <code>*</code>, <code>&amp;&amp;</code>. Выражение может быть частью инструкции.</p>
 
         <div class="quote-block">
             <strong>Ключевая мысль занятия:</strong> операторы работают с операндами и возвращают результат определённого типа — и этот тип важно понимать, чтобы не ловить сюрпризы вроде <code>5 / 2 == 2</code>.
@@ -144,14 +61,14 @@
         </div>
 
         <div class="code-block"><span class="type">Console</span>.<span class="fn">WriteLine</span>(<span class="num">5</span> / <span class="num">2</span>);      <span class="cmt">// 2</span>
-<span class="type">Console</span>.<span class="fn">WriteLine</span>(<span class="num">5</span> / <span class="num">2.0</span>);    <span class="cmt">// 2.5</span>
+<span class="type">Console</span>.<span class="fn">WriteLine</span>(<span class="num">5</span> / <span class="num">2.0</span>);    <span class="cmt">// 2,5 (в русской локали)</span>
 <span class="type">Console</span>.<span class="fn">WriteLine</span>(<span class="num">5</span> % <span class="num">2</span>);      <span class="cmt">// 1</span></div>
         <p class="subtitle" style="font-size:0.85rem; margin-top:0.5rem; color:var(--text-dim);">Чтобы получить дробный результат, хотя бы один операнд должен быть дробным (или нужен явный привод).</p>
 
         <p style="margin-top:0.75rem;">Остаток <code>%</code> полезен для проверки чётности (<code>x % 2 == 0</code>) и цикличности (индексы, «каждый N-й»).</p>
 
         <div class="quote-block">
-            <strong>Деление на ноль:</strong> для целых — исключение <code>DivideByZeroException</code>; для <code>double</code>/<code>decimal</code> — <code>double</code> даёт <code>Infinity</code>/<code>NaN</code>, <code>decimal</code> бросает исключение. Это стоит проговорить, чтобы не было сюрпризов.
+            <strong>Деление на ноль:</strong> для целых — исключение <code>DivideByZeroException</code>. Но если делитель — константный ноль (<code>5 / 0</code>), это ошибка компиляции. Для <code>double</code> получаем <code>Infinity</code>/<code>NaN</code>, для <code>decimal</code> — исключение. Это стоит проговорить, чтобы не было сюрпризов.
         </div>
 
         <h3 style="margin-top:1.25rem;">Инкремент/декремент — префиксный и постфиксный</h3>
@@ -208,11 +125,13 @@ a &lt;= b   <span class="cmt">// меньше или равно</span></div>
         <div class="quote-block" style="margin-top:1rem;">
             <strong>Ключевое понятие — сокращённое вычисление (short-circuit):</strong>
         </div>
-        <div class="code-block"><span class="kw">if</span> (list != <span class="kw">null</span> &amp;&amp; list.Count &gt; <span class="num">0</span>) { ... } <span class="cmt">// если list == null, вторая часть не вычисляется</span></div>
-        <p style="margin-top:0.75rem;">Это не просто оптимизация — это защита от <code>NullReferenceException</code>. Обязательно проговорить.</p>
+        <div class="code-block"><span class="kw">int</span> d = <span class="num">0</span>;
+<span class="kw">bool</span> safe = d != <span class="num">0</span> &amp;&amp; <span class="num">10</span> / d &gt; <span class="num">1</span>; <span class="cmt">// если d == 0, вторая часть не вычисляется</span>
+<span class="type">Console</span>.<span class="fn">WriteLine</span>(safe);            <span class="cmt">// false — деления на ноль не было</span></div>
+        <p style="margin-top:0.75rem;">Это не просто оптимизация — это защита от исключения. Обязательно проговорить: без <code>&amp;&amp;</code> выражение <code>10 / d</code> выполнилось бы и привело к ошибке.</p>
 
         <div class="quote-block">
-            Разница <code>&amp;</code>/<code>&amp;&amp;</code> и <code>|</code>/<code>||</code>: одиночные не сокращают вычисления и применимы к целым (побитово). На базовом уровне: для логики всегда <code>&amp;&amp;</code>/<code>||</code>, если нет особой причины.
+            Разница <code>&amp;</code>/<code>&amp;&amp;</code> и <code>|</code>/<code>||</code>: одиночные не сокращают вычисления. Для <code>bool</code> они работают как логические, для целых — как побитовые. На базовом уровне: для логики всегда <code>&amp;&amp;</code>/<code>||</code>, если нет особой причины.
         </div>
     </div>
 
@@ -228,7 +147,7 @@ a ^ b        <span class="cmt">// 0110 = 6</span>
 ~a           <span class="cmt">// побитовое НЕ</span>
 a &lt;&lt; <span class="num">1</span>       <span class="cmt">// сдвиг влево: 1010 = 10</span>
 a &gt;&gt; <span class="num">1</span>       <span class="cmt">// сдвиг вправо: 0010 = 2</span></div>
-        <p class="subtitle" style="font-size:0.85rem; margin-top:0.5rem; color:var(--text-dim);">Не углубляться: цель — узнать, что они есть, и понимать <code>&lt;&lt; 1</code> как умножение на 2.</p>
+        <p class="subtitle" style="font-size:0.85rem; margin-top:0.5rem; color:var(--text-dim);">Не углубляться: цель — узнать, что они есть, и понимать <code>&lt;&lt; 1</code> как умножение на 2 (без переполнения).</p>
     </div>
 
     <!-- 7. ПРИОРИТЕТ ОПЕРАТОРОВ -->
@@ -237,14 +156,18 @@ a &gt;&gt; <span class="num">1</span>       <span class="cmt">// сдвиг вп
         <p>Порядок (упрощённо, от высшего к низшему):</p>
         <ul class="feature-list">
             <li><strong>()</strong><span>скобки</span></li>
-            <li><strong>++, --</strong><span>(постфиксные), <code>!</code>, унарный <code>-</code></span></li>
+            <li><strong>++, --</strong><span>(постфиксные)</span></li>
+            <li><strong>!, ~, +, -, ++, --</strong><span>унарные (в том числе префиксные)</span></li>
             <li><strong>*, /, %</strong><span>умножение, деление, остаток</span></li>
             <li><strong>+, -</strong><span>сложение, вычитание</span></li>
             <li><strong>&lt;&lt;, &gt;&gt;</strong><span>сдвиги</span></li>
             <li><strong>&lt;, &gt;, &lt;=, &gt;=</strong><span>сравнения</span></li>
             <li><strong>==, !=</strong><span>равенство</span></li>
-            <li><strong>&amp;, ^, |</strong><span>побитовые</span></li>
-            <li><strong>&amp;&amp;, ||</strong><span>логические</span></li>
+            <li><strong>&amp;</strong><span>побитовое И</span></li>
+            <li><strong>^</strong><span>побитовое исключающее ИЛИ</span></li>
+            <li><strong>|</strong><span>побитовое ИЛИ</span></li>
+            <li><strong>&amp;&amp;</strong><span>логическое И</span></li>
+            <li><strong>||</strong><span>логическое ИЛИ</span></li>
             <li><strong>?:</strong><span>тернарный</span></li>
             <li><strong>=</strong><span>и составные присваивания</span></li>
         </ul>
@@ -283,7 +206,7 @@ a &gt;&gt; <span class="num">1</span>       <span class="cmt">// сдвиг вп
         <h3 style="margin-top:1.25rem;">Интерполяция $&quot;...&quot; — современный и предпочтительный способ</h3>
         <div class="code-block"><span class="type">Console</span>.<span class="fn">WriteLine</span>($<span class="str">"Имя: {name}, возраст: {age}"</span>);
 <span class="type">Console</span>.<span class="fn">WriteLine</span>($<span class="str">"Через год: {age + 1}"</span>);</div>
-        <p style="margin-top:0.75rem;">Внутри <code>{}</code> можно писать выражения и форматирование: <code>{age:D3}</code>, <code>{price:F2}</code>, <code>{date:dd.MM.yyyy}</code>. Это стоит показать — сразу пригодится в задачах.</p>
+        <p style="margin-top:0.75rem;">Внутри <code>{}</code> можно писать выражения: <code>{age + 1}</code>, <code>{a * b}</code>. Форматирование чисел и дат (<code>{price:F2}</code>, <code>{date:dd.MM.yyyy}</code>) разберём отдельно в теме 8.</p>
 
         <div class="quote-block">
             <code>string.Format</code> и <code>+</code> — упомянуть как альтернативы, но рекомендовать интерполяцию.<br><br>
@@ -297,7 +220,7 @@ a &gt;&gt; <span class="num">1</span>       <span class="cmt">// сдвиг вп
         <div class="grid-2">
             <div>
                 <ul class="feature-list">
-                    <li><strong>1</strong><span>Вычислить и вывести результаты всех арифметических операций для двух введённых чисел (включая остаток и деление с дробным результатом).</span></li>
+                    <li><strong>1</strong><span>Вычислить и вывести результаты всех арифметических операций для двух введённых чисел (включая остаток и деление с дробным результатом). Делители берите ненулевые.</span></li>
                     <li><strong>2</strong><span>Проверить, является ли число чётным (<code>%</code>), и вывести результат через тернарный оператор.</span></li>
                     <li><strong>3</strong><span>Показать разницу <code>a++</code> и <code>++a</code> на примере с выводом до/после.</span></li>
                     <li><strong>4</strong><span>Написать условие «число в диапазоне от 1 до 100 включительно» через <code>&amp;&amp;</code> и проверить на разных значениях.</span></li>
@@ -305,9 +228,9 @@ a &gt;&gt; <span class="num">1</span>       <span class="cmt">// сдвиг вп
             </div>
             <div>
                 <ul class="feature-list">
-                    <li><strong>5</strong><span>Продемонстрировать short-circuit: <code>if (s != null &amp;&amp; s.Length &gt; 0)</code> и объяснить, почему без <code>&amp;&amp;</code> упадёт.</span></li>
+                    <li><strong>5</strong><span>Продемонстрировать short-circuit: записать <code>bool hasText = s != null &amp;&amp; s.Length &gt; 0;</code> и объяснить, почему без <code>&amp;&amp;</code> будет исключение.</span></li>
                     <li><strong>6</strong><span>Собрать строку с именем, возрастом и городом через конкатенацию и через интерполяцию; сравнить читаемость.</span></li>
-                    <li><strong>7</strong><span>Вывести стоимость товара с форматированием <code>{price:F2}</code> (два знака после запятой).</span></li>
+                    <li><strong>7</strong><span>Сравнить результаты выражений <code>1 + 2 + "3"</code> и <code>"1" + 2 + 3</code>; объяснить, почему они разные.</span></li>
                 </ul>
             </div>
         </div>
@@ -339,12 +262,21 @@ a &gt;&gt; <span class="num">1</span>       <span class="cmt">// сдвиг вп
         </div>
     </div>
 
+    <div class="card">
+        <h2>Навигация</h2>
+        <div style="margin-top: 1rem; display:flex; gap: 0.8rem; flex-wrap: wrap;">
+            <a class="wiki-link" href="index.html">← На главную</a>
+            <a class="wiki-link" href="2.html" style="background:#2f2f3d; border:1px solid #3e3e52;">← Предыдущая</a>
+            <a class="wiki-link" href="4.html" style="background:#2f2f3d; border:1px solid #3e3e52;">Следующая консультация →</a>
+        </div>
+    </div>
+
     <div class="footer">
         Консультация 3 — Операторы и выражения
     </div>
 
 </div>
 
-<script src="script.js"></script>
+<script src="sidebar.js"></script>
 </body>
 </html>

@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="ru">
 <head>
     <link rel="stylesheet" href="12.css">
@@ -8,61 +8,7 @@
 </head>
 <body>
 
-<!-- БОКОВАЯ ПАНЕЛЬ -->
-<div class="sidebar" id="sidebar">
-    <div class="sidebar-header">
-        <h3>C#</h3>
-        <p>Коротко о главном</p>
-    </div>
-    <div class="sidebar-nav">
-        <div class="nav-group">
-            <div class="nav-group-title">Основное</div>
-            <div class="nav-item">
-                <a href="index.html">
-                    <span class="nav-icon">🏠</span>
-                    <span>Главная</span>
-                </a>
-            </div>
-        </div>
-        <div class="nav-group">
-            <div class="nav-group-title">Консультации</div>
-            <div class="nav-item">
-                <a href="1.html"><span class="nav-icon">1</span><span>Консультация 1</span></a>
-            </div>
-            <div class="nav-item">
-                <a href="2.html"><span class="nav-icon">2</span><span>Консультация 2</span></a>
-            </div>
-            <div class="nav-item">
-                <a href="3.html"><span class="nav-icon">3</span><span>Консультация 3</span></a>
-            </div>
-            <div class="nav-item">
-                <a href="4.html"><span class="nav-icon">4</span><span>Консультация 4</span></a>
-            </div>
-            <div class="nav-item">
-                <a href="5.html"><span class="nav-icon">5</span><span>Консультация 5</span></a>
-            </div>
-            <div class="nav-item active">
-                <a href="6.html"><span class="nav-icon">6</span><span>Консультация 6</span></a>
-            </div>
-            <div class="nav-item">
-                <a href="7.html"><span class="nav-icon">7</span><span>Консультация 7</span></a>
-            </div>
-            <div class="nav-item">
-                <a href="8.html"><span class="nav-icon">8</span><span>Консультация 8</span></a>
-            </div>
-            <div class="nav-item">
-                <a href="9.html"><span class="nav-icon">9</span><span>Консультация 9</span></a>
-            </div>
-            <div class="nav-item">
-                <a href="10.html"><span class="nav-icon">10</span><span>Консультация 10</span></a>
-            </div>
-        </div>
-    </div>
-</div>
-
-<div class="mobile-menu-btn" onclick="document.getElementById('sidebar').classList.toggle('open')">
-    ☰ Меню
-</div>
+<div id="sidebar-root"></div>
 
 <!-- ОСНОВНОЙ КОНТЕНТ -->
 <div class="main-content">
@@ -155,7 +101,7 @@ numbers[<span class="num">0</span>] = <span class="num">100</span>;             
 }</div>
 
         <div class="quote-block">
-            Напоминаем из темы 5: <code>foreach</code> не даёт менять элементы (переменная — копия), для изменения — только <code>for</code> по индексу. И нельзя менять длину массива — её и нет.
+            Напоминаем из темы 5: переменная <code>foreach</code> доступна только для чтения (присваивание — ошибка компиляции CS1656), поэтому для изменения элементов нужен <code>for</code> по индексу. Длину массива изменить нельзя — она фиксирована при создании.
         </div>
     </div>
 
@@ -321,7 +267,7 @@ ages[<span class="str">"Ольга"</span>] = <span class="num">28</span>;      
         <div class="grid-2">
             <div>
                 <ul class="feature-list">
-                    <li><strong>1</strong><span>Создать массив из 10 случайных чисел, вывести его, найти сумму, минимум и максимум.</span></li>
+                    <li><strong>1</strong><span>Создать массив из 10 чисел (задать значения в коде или ввести с клавиатуры), вывести его, найти сумму, минимум и максимум.</span></li>
                     <li><strong>2</strong><span>Найти среднее арифметическое элементов массива (с дробным результатом — связать с темой 2).</span></li>
                     <li><strong>3</strong><span>Перевернуть массив (сначала через <code>Array.Reverse</code>, затем вручную через два индекса).</span></li>
                     <li><strong>4</strong><span>Найти в массиве все элементы, кратные 3, и вывести их индексы.</span></li>
@@ -329,10 +275,10 @@ ages[<span class="str">"Ольга"</span>] = <span class="num">28</span>;      
             </div>
             <div>
                 <ul class="feature-list">
-                    <li><strong>5</strong><span>Заполнить двумерный массив 5×5 таблицей умножения и вывести с выравниванием.</span></li>
+                    <li><strong>5</strong><span>Заполнить двумерный массив 5×5 таблицей умножения и вывести через <code>\t</code>.</span></li>
                     <li><strong>6</strong><span>Найти сумму элементов главной диагонали квадратной матрицы.</span></li>
                     <li><strong>7</strong><span>Считать с клавиатуры N чисел в <code>List&lt;int&gt;</code>, вывести их в обратном порядке.</span></li>
-                    <li><strong>8</strong><span>Подсчитать частоту слов в строке (разбить через <code>Split</code>, сложить в <code>Dictionary&lt;string, int&gt;</code>); вывести пары.</span></li>
+                    <li><strong>8</strong><span>Подсчитать частоту слов в готовом массиве строк (например, <code>string[] words = { "яблоко", "груша", "яблоко" };</code>), сложить их в <code>Dictionary&lt;string, int&gt;</code> и вывести пары.</span></li>
                 </ul>
             </div>
         </div>
@@ -348,10 +294,10 @@ ages[<span class="str">"Ольга"</span>] = <span class="num">28</span>;      
             <li><strong>Array.Resize</strong><span>«не ресайзит» — создаёт новый массив; старая ссылка, если была, остаётся на старый.</span></li>
             <li><strong>Sort/Reverse</strong><span>меняют исходный массив — ожидание «вернёт новый» неверно.</span></li>
             <li><strong>ages["нет_ключа"]</strong><span>исключение; нужен <code>TryGetValue</code>/<code>ContainsKey</code>.</span></li>
-            <li><strong>Изменение списка</strong><span>в <code>foreach</code> — исключение; для удаления — <code>for</code> с конца или <code>RemoveAll</code>.</span></li>
+            <li><strong>Изменение списка</strong><span>в <code>foreach</code> — исключение; для удаления использовать <code>for</code> с конца к началу.</span></li>
             <li><strong>List&lt;T&gt; vs T[]</strong><span>путаница <code>Length</code>/<code>Count</code>, а также неявное ожидание, что массив «сам вырастет».</span></li>
             <li><strong>null-элементы</strong><span>в массиве строк — обращение к <code>.Length</code> у <code>null</code> даёт <code>NullReferenceException</code>; проверять.</span></li>
-            <li><strong>Копирование через =</strong><span>копируется ссылка, а не массив (тема 2); для копии — <code>Clone</code>/<code>Array.Copy</code>/<code>ToList()</code>.</span></li>
+            <li><strong>Копирование через =</strong><span>копируется ссылка, а не массив (тема 2); для копии — <code>Clone</code>, <code>Array.Copy</code> или ручное копирование в новый массив.</span></li>
             <li><strong>Порядок в Dictionary</strong><span>не гарантирован; не полагаться на него.</span></li>
         </ul>
     </div>
@@ -362,4 +308,25 @@ ages[<span class="str">"Ольга"</span>] = <span class="num">28</span>;      
         <p><strong>Вывод:</strong> освоили массивы (одномерные, многомерные, зубчатые), их свойства и методы, ограничения; научились пользоваться <code>List&lt;T&gt;</code> для динамических списков и <code>Dictionary&lt;TKey,TValue&gt;</code> для поиска по ключу; разобрались, как выбирать коллекцию под задачу.</p>
 
         <div class="quote-block">
-            <strong>Следующая консультация</strong> — методы
+            <strong>Следующая консультация</strong> — Методы и параметры.
+        </div>
+    </div>
+
+    <div class="card">
+        <h2>Навигация</h2>
+        <div style="margin-top: 1rem; display:flex; gap: 0.8rem; flex-wrap: wrap;">
+            <a class="wiki-link" href="index.html">← На главную</a>
+            <a class="wiki-link" href="5.html" style="background:#2f2f3d; border:1px solid #3e3e52;">← Предыдущая</a>
+            <a class="wiki-link" href="7.html" style="background:#2f2f3d; border:1px solid #3e3e52;">Следующая консультация →</a>
+        </div>
+    </div>
+
+    <div class="footer">
+        Консультация 6 — Массивы и базовая работа с коллекциями
+    </div>
+
+</div>
+
+<script src="sidebar.js"></script>
+</body>
+</html>

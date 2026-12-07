@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="ru">
 <head>
     <link rel="stylesheet" href="12.css">
@@ -8,61 +8,7 @@
 </head>
 <body>
 
-<!-- БОКОВАЯ ПАНЕЛЬ -->
-<div class="sidebar" id="sidebar">
-    <div class="sidebar-header">
-        <h3>C#</h3>
-        <p>Коротко о главном</p>
-    </div>
-    <div class="sidebar-nav">
-        <div class="nav-group">
-            <div class="nav-group-title">Основное</div>
-            <div class="nav-item">
-                <a href="index.html">
-                    <span class="nav-icon">🏠</span>
-                    <span>Главная</span>
-                </a>
-            </div>
-        </div>
-        <div class="nav-group">
-            <div class="nav-group-title">Консультации</div>
-            <div class="nav-item">
-                <a href="1.html"><span class="nav-icon">1</span><span>Консультация 1</span></a>
-            </div>
-            <div class="nav-item">
-                <a href="2.html"><span class="nav-icon">2</span><span>Консультация 2</span></a>
-            </div>
-            <div class="nav-item">
-                <a href="3.html"><span class="nav-icon">3</span><span>Консультация 3</span></a>
-            </div>
-            <div class="nav-item">
-                <a href="4.html"><span class="nav-icon">4</span><span>Консультация 4</span></a>
-            </div>
-            <div class="nav-item">
-                <a href="5.html"><span class="nav-icon">5</span><span>Консультация 5</span></a>
-            </div>
-            <div class="nav-item">
-                <a href="6.html"><span class="nav-icon">6</span><span>Консультация 6</span></a>
-            </div>
-            <div class="nav-item">
-                <a href="7.html"><span class="nav-icon">7</span><span>Консультация 7</span></a>
-            </div>
-            <div class="nav-item active">
-                <a href="8.html"><span class="nav-icon">8</span><span>Консультация 8</span></a>
-            </div>
-            <div class="nav-item">
-                <a href="9.html"><span class="nav-icon">9</span><span>Консультация 9</span></a>
-            </div>
-            <div class="nav-item">
-                <a href="10.html"><span class="nav-icon">10</span><span>Консультация 10</span></a>
-            </div>
-        </div>
-    </div>
-</div>
-
-<div class="mobile-menu-btn" onclick="document.getElementById('sidebar').classList.toggle('open')">
-    ☰ Меню
-</div>
+<div id="sidebar-root"></div>
 
 <!-- ОСНОВНОЙ КОНТЕНТ -->
 <div class="main-content">
@@ -224,6 +170,8 @@ sb.<span class="fn">AppendLine</span>(<span class="str">"готово"</span>);
 <span class="type">Console</span>.<span class="fn">WriteLine</span>($<span class="str">"Код: {age:D3}"</span>);             <span class="cmt">// 025</span>
 <span class="type">Console</span>.<span class="fn">WriteLine</span>($<span class="str">"Доля: {0.256:P1}"</span>);          <span class="cmt">// 25,6 %</span></div>
 
+        <p style="margin-top:0.75rem;"><code>DateTime</code> здесь нужен только для демонстрации форматирования дат; отдельно этот тип мы не разбираем.</p>
+
         <p style="margin-top:0.75rem;"><strong>Спецификаторы, которые стоит знать:</strong></p>
         <ul class="feature-list">
             <li><strong>F2</strong><span>фиксированная точность (2 знака)</span></li>
@@ -257,7 +205,7 @@ sb.<span class="fn">AppendLine</span>(<span class="str">"готово"</span>);
 
         <p style="margin-top:0.75rem;"><strong>Проблемы, которые это вызывает:</strong></p>
         <ul class="feature-list">
-            <li><strong>Parse</strong><span><code>double.Parse("3.14")</code> в русской локали может дать 314 или исключение — зависит от культуры</span></li>
+            <li><strong>Parse</strong><span><code>double.Parse("3.14")</code> в русской локали обычно вызывает <code>FormatException</code> (ожидается запятая); в культурах, где точка — разделитель тысяч, число может быть неверно разобрано как 314. Поэтому для таких строк указывают <code>CultureInfo.InvariantCulture</code>.</span></li>
             <li><strong>Файлы/БД/JSON</strong><span>сохранение чисел в файл/БД/JSON и обратное чтение должно быть в <code>InvariantCulture</code></span></li>
             <li><strong>Пользователь</strong><span>форматирование для пользователя — наоборот, в его культуре</span></li>
         </ul>
@@ -322,7 +270,7 @@ sb.<span class="fn">AppendLine</span>(<span class="str">"готово"</span>);
             <li><strong>double.Parse без культуры</strong><span>падает или даёт неверный результат в разных локалях; использовать <code>InvariantCulture</code>.</span></li>
             <li><strong>Substring за границами</strong><span><code>ArgumentOutOfRangeException</code>; проверять длину.</span></li>
             <li><strong>Length — символы</strong><span>не байты — для кириллицы/эмодзи длина в символах ≠ длине в байтах; для эмодзи есть суррогатные пары (не углубляться, но упомянуть).</span></li>
-            <li><strong>ToString() для null</strong><span>для <code>string?</code> даёт <code>""</code>? Нет, <code>null.ToString()</code> — падение; для интерполяции <code>null</code> выводится как пустая строка, но прямое обращение — нет.</span></li>
+            <li><strong>ToString() для null</strong><span>Прямой вызов <code>null.ToString()</code> приводит к <code>NullReferenceException</code>. В строковой интерполяции <code>null</code> подставляется как пустая строка, но это не отменяет проверки перед вызовом методов.</span></li>
         </ul>
     </div>
 
@@ -336,13 +284,21 @@ sb.<span class="fn">AppendLine</span>(<span class="str">"готово"</span>);
         </div>
     </div>
 
+    <div class="card">
+        <h2>Навигация</h2>
+        <div style="margin-top: 1rem; display:flex; gap: 0.8rem; flex-wrap: wrap;">
+            <a class="wiki-link" href="index.html">← На главную</a>
+            <a class="wiki-link" href="7.html" style="background:#2f2f3d; border:1px solid #3e3e52;">← Предыдущая</a>
+            <a class="wiki-link" href="9.html" style="background:#2f2f3d; border:1px solid #3e3e52;">Следующая консультация →</a>
+        </div>
+    </div>
+
     <div class="footer">
         Консультация 8 — Строки и форматирование
     </div>
 
 </div>
 
-<script src="script.js"></script>
+<script src="sidebar.js"></script>
 </body>
-</html>
 </html>

@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="ru">
 <head>
     <link rel="stylesheet" href="12.css">
@@ -8,61 +8,7 @@
 </head>
 <body>
 
-<!-- БОКОВАЯ ПАНЕЛЬ -->
-<div class="sidebar" id="sidebar">
-    <div class="sidebar-header">
-        <h3>C#</h3>
-        <p>Коротко о главном</p>
-    </div>
-    <div class="sidebar-nav">
-        <div class="nav-group">
-            <div class="nav-group-title">Основное</div>
-            <div class="nav-item">
-                <a href="index.html">
-                    <span class="nav-icon">🏠</span>
-                    <span>Главная</span>
-                </a>
-            </div>
-        </div>
-        <div class="nav-group">
-            <div class="nav-group-title">Консультации</div>
-            <div class="nav-item">
-                <a href="1.html"><span class="nav-icon">1</span><span>Консультация 1</span></a>
-            </div>
-            <div class="nav-item">
-                <a href="2.html"><span class="nav-icon">2</span><span>Консультация 2</span></a>
-            </div>
-            <div class="nav-item">
-                <a href="3.html"><span class="nav-icon">3</span><span>Консультация 3</span></a>
-            </div>
-            <div class="nav-item">
-                <a href="4.html"><span class="nav-icon">4</span><span>Консультация 4</span></a>
-            </div>
-            <div class="nav-item">
-                <a href="5.html"><span class="nav-icon">5</span><span>Консультация 5</span></a>
-            </div>
-            <div class="nav-item">
-                <a href="6.html"><span class="nav-icon">6</span><span>Консультация 6</span></a>
-            </div>
-            <div class="nav-item">
-                <a href="7.html"><span class="nav-icon">7</span><span>Консультация 7</span></a>
-            </div>
-            <div class="nav-item">
-                <a href="8.html"><span class="nav-icon">8</span><span>Консультация 8</span></a>
-            </div>
-            <div class="nav-item">
-                <a href="9.html"><span class="nav-icon">9</span><span>Консультация 9</span></a>
-            </div>
-            <div class="nav-item active">
-                <a href="10.html"><span class="nav-icon">10</span><span>Консультация 10</span></a>
-            </div>
-        </div>
-    </div>
-</div>
-
-<div class="mobile-menu-btn" onclick="document.getElementById('sidebar').classList.toggle('open')">
-    ☰ Меню
-</div>
+<div id="sidebar-root"></div>
 
 <!-- ОСНОВНОЙ КОНТЕНТ -->
 <div class="main-content">
@@ -72,9 +18,6 @@
         <p class="subtitle">Псевдослучайные числа, Random и Random.Shared, seed, диапазоны, выбор элемента и перемешивание</p>
     </div>
 
-    <div class="quote-block" style="margin-bottom:1.5rem;">
-        <strong>Примечание:</strong> в исходном плане тема 10 была «Обработка исключений и отладка». По вашему запросу заменяю её на тему про рандом. Если нужно — верну исключения отдельной консультацией.
-    </div>
 
     <!-- ЦЕЛИ -->
     <div class="card">
@@ -223,7 +166,9 @@
         </ul>
 
         <p style="margin-top:0.75rem;"><strong>Случайный пароль из набора символов:</strong></p>
-        <div class="code-block"><span class="kw">const</span> <span class="kw">string</span> chars = <span class="str">"ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789"</span>;
+        <div class="code-block"><span class="kw">using</span> <span class="type">System.Text</span>;
+
+<span class="kw">string</span> chars = <span class="str">"ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789"</span>;
 <span class="kw">var</span> sb = <span class="kw">new</span> <span class="type">StringBuilder</span>();
 <span class="kw">for</span> (<span class="kw">int</span> i = <span class="num">0</span>; i &lt; <span class="num">8</span>; i++)
     sb.<span class="fn">Append</span>(chars[<span class="type">Random</span>.Shared.<span class="fn">Next</span>(chars.Length)]);
@@ -288,9 +233,13 @@
         <h2>11. Итоги и что дальше</h2>
         <p><strong>Резюме:</strong> разобрались, что такое псевдослучайные числа и seed, освоили <code>Random</code> и <code>Random.Shared</code>, правило «верхняя граница не включается», генерацию дробных чисел, выбор элемента и перемешивание. Главные навыки — один <code>Random</code> на цикл и правильные границы.</p>
         <p style="margin-top:0.75rem;"><strong>Домашнее задание:</strong> задания 2, 3, 5, 6.</p>
+    </div>
 
-        <div class="quote-block">
-            <strong>Дальше по плану базового обучения</strong> — обработка исключений и отладка (try/catch/finally, типы исключений, throw, отладчик). Скажите, если нужно — подготовлю эту тему следующей.
+    <div class="card">
+        <h2>Навигация</h2>
+        <div style="margin-top: 1rem; display:flex; gap: 0.8rem; flex-wrap: wrap;">
+            <a class="wiki-link" href="index.html">← На главную</a>
+            <a class="wiki-link" href="9.html" style="background:#2f2f3d; border:1px solid #3e3e52;">← Предыдущая</a>
         </div>
     </div>
 
@@ -300,6 +249,6 @@
 
 </div>
 
-<script src="script.js"></script>
+<script src="sidebar.js"></script>
 </body>
 </html>

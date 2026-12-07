@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="ru">
 <head>
     <link rel="stylesheet" href="12.css">
@@ -8,61 +8,7 @@
 </head>
 <body>
 
-<!-- БОКОВАЯ ПАНЕЛЬ -->
-<div class="sidebar" id="sidebar">
-    <div class="sidebar-header">
-        <h3>C#</h3>
-        <p>Коротко о главном</p>
-    </div>
-    <div class="sidebar-nav">
-        <div class="nav-group">
-            <div class="nav-group-title">Основное</div>
-            <div class="nav-item">
-                <a href="index.html">
-                    <span class="nav-icon">🏠</span>
-                    <span>Главная</span>
-                </a>
-            </div>
-        </div>
-        <div class="nav-group">
-            <div class="nav-group-title">Консультации</div>
-            <div class="nav-item">
-                <a href="1.html"><span class="nav-icon">1</span><span>Консультация 1</span></a>
-            </div>
-            <div class="nav-item">
-                <a href="2.html"><span class="nav-icon">2</span><span>Консультация 2</span></a>
-            </div>
-            <div class="nav-item">
-                <a href="3.html"><span class="nav-icon">3</span><span>Консультация 3</span></a>
-            </div>
-            <div class="nav-item">
-                <a href="4.html"><span class="nav-icon">4</span><span>Консультация 4</span></a>
-            </div>
-            <div class="nav-item">
-                <a href="5.html"><span class="nav-icon">5</span><span>Консультация 5</span></a>
-            </div>
-            <div class="nav-item">
-                <a href="6.html"><span class="nav-icon">6</span><span>Консультация 6</span></a>
-            </div>
-            <div class="nav-item">
-                <a href="7.html"><span class="nav-icon">7</span><span>Консультация 7</span></a>
-            </div>
-            <div class="nav-item">
-                <a href="8.html"><span class="nav-icon">8</span><span>Консультация 8</span></a>
-            </div>
-            <div class="nav-item active">
-                <a href="9.html"><span class="nav-icon">9</span><span>Консультация 9</span></a>
-            </div>
-            <div class="nav-item">
-                <a href="10.html"><span class="nav-icon">10</span><span>Консультация 10</span></a>
-            </div>
-        </div>
-    </div>
-</div>
-
-<div class="mobile-menu-btn" onclick="document.getElementById('sidebar').classList.toggle('open')">
-    ☰ Меню
-</div>
+<div id="sidebar-root"></div>
 
 <!-- ОСНОВНОЙ КОНТЕНТ -->
 <div class="main-content">
@@ -144,6 +90,8 @@ user.Age = <span class="num">25</span>;
     <span class="kw">public</span> <span class="kw">string</span> Name;   <span class="cmt">// поле</span>
     <span class="kw">public</span> <span class="kw">int</span> Age;       <span class="cmt">// поле</span>
 }</div>
+
+        <p style="margin-top:0.75rem;"><code>throw new ...Exception(...)</code> здесь прерывает выполнение и сообщает об ошибке; подробно об исключениях будет позже. Запись <code>nameof(age)</code> просто подставляет имя переменной как строку <code>"age"</code>.</p>
 
         <p style="margin-top:0.75rem;"><strong>Особенности:</strong></p>
         <ul class="feature-list">
@@ -260,6 +208,8 @@ user.Age = <span class="num">25</span>;
 
 <span class="kw">var</span> u = <span class="kw">new</span> <span class="type">User</span>(<span class="str">"Анна"</span>, <span class="num">25</span>);
 <span class="cmt">// var bad = new User("", -5); // исключение — объект не создастся</span></div>
+
+        <p style="margin-top:0.75rem;"><code>throw new ...Exception(...)</code> здесь прерывает выполнение и сообщает об ошибке; подробно об исключениях будет позже. Запись <code>nameof(age)</code> просто подставляет имя переменной как строку <code>"age"</code>.</p>
 
         <p style="margin-top:0.75rem;"><strong>Особенности:</strong></p>
         <ul class="feature-list">
@@ -413,32 +363,42 @@ user.Age = <span class="num">25</span>;
             <li><strong>Класс и объект</strong><span>путаница — «класс — это чертёж, объект — дом».</span></li>
             <li><strong>Копирование через =</strong><span>копируется ссылка, а не объект (тема 2).</span></li>
             <li><strong>Публичные поля</strong><span>нет валидации, нельзя изменить реализацию; использовать свойства.</span></li>
-            <li><strong>Забыли new</strong><span><code>User u;</code> без <code>new</code> даёт <code>null</code>; обращение к членам → <code>NullReferenceException</code>.</span></li>
+            <li><strong>Забыли new</strong><span>локальная переменная <code>User u;</code> без <code>new</code> не инициализирована — ошибка компиляции. У поля класса значение по умолчанию <code>null</code>, и обращение к членам даст <code>NullReferenceException</code>.</span></li>
             <li><strong>Свойство только для чтения</strong><span>но пытаются присвоить снаружи — ошибка компиляции; <code>set</code> только в конструкторе.</span></li>
             <li><strong>this в static</strong><span>в <code>static</code>-методе — ошибка компиляции.</span></li>
-            <li><strong>static через объект</strong><span>обращение к <code>static</code> через объект — формально можно, но вводит в заблуждение; правильно через класс.</span></li>
+            <li><strong>static через объект</strong><span>в C# обращение к <code>static</code> через объект — ошибка компиляции (CS0176); обращаться нужно через имя класса, например <code>Counter.Total</code>.</span></li>
             <li><strong>Валидация в сеттере</strong><span>бросает исключение — иногда это неудобно; обсудить, что проверка может быть и в конструкторе/методе.</span></li>
             <li><strong>Забыли инициализировать</strong><span>свойства — объект «полупустой»; конструктор должен гарантировать валидность.</span></li>
             <li><strong>Смешение ответственности</strong><span>класс <code>User</code>, который ещё и печатает, сохраняет в файл и отправляет письма; сигнал к декомпозиции.</span></li>
-            <li><strong>null-свойства</strong><span>при обращении к членам <code>null</code> падение; проверять или использовать <code>?</code>/<code>??</code> (кратко упомянуть).</span></li>
+            <li><strong>null-свойства</strong><span>при обращении к членам <code>null</code> программа падает; проверяйте объект на <code>null</code> перед использованием.</span></li>
         </ul>
     </div>
 
     <!-- 13. ИТОГИ -->
     <div class="card">
         <h2>13. Итоги и что дальше</h2>
-        <p><strong>Вывод:</strong> разобрались, что такое класс и объект, освоили поля, свойства, методы, конструкторы, модификаторы доступа и <code>static</code>.
-    </div>
+        <p><strong>Вывод:</strong> разобрались, что такое класс и объект, освоили поля, свойства, методы, конструкторы, модификаторы доступа и <code>static</code>; увидели, как инкапсуляция защищает состояние объекта.</p>
+
         <div class="quote-block">
             <strong>Следующая консультация</strong> — Генерация случайных чисел в C#
         </div>
+    </div>
+
+    <div class="card">
+        <h2>Навигация</h2>
+        <div style="margin-top: 1rem; display:flex; gap: 0.8rem; flex-wrap: wrap;">
+            <a class="wiki-link" href="index.html">← На главную</a>
+            <a class="wiki-link" href="8.html" style="background:#2f2f3d; border:1px solid #3e3e52;">← Предыдущая</a>
+            <a class="wiki-link" href="10.html" style="background:#2f2f3d; border:1px solid #3e3e52;">Следующая консультация →</a>
+        </div>
+    </div>
+
     <div class="footer">
-        Консультация 9 — — Основы ООП
+        Консультация 9 — Основы ООП
     </div>
 
 </div>
 
-<script src="script.js"></script>
+<script src="sidebar.js"></script>
 </body>
-</html>
 </html>

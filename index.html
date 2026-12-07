@@ -1,103 +1,114 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="ru">
 <head>
-<link rel="stylesheet" href="12.css" >
+    <link rel="stylesheet" href="12.css">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Титульный лист — Сравнение браузеров</title>
-	<style>
-		:root{
-	--color:#A179DC ;
-	background-color: #1A1A1A;
-	</style>
+    <title>Цикл консультаций по C# — Главная</title>
 </head>
 <body>
 
-<div class="sidebar" id="sidebar">
-    <div class="sidebar-header">
-        <h3>C#</h3>
-        <p>Коротко о главном</p>
+<div id="sidebar-root"></div>
+
+<div class="main-content">
+    <div class="page-header">
+        <h1>Цикл консультаций по C#</h1>
+        <p class="subtitle">От настройки рабочего окружения до уверенных первых шагов в разработке</p>
     </div>
-    <div class="sidebar-nav">
-        <div class="nav-group">
-            <div class="nav-group-title">Основное</div>
-            <div class="nav-item">
-                <a href="index.html">
-                    <span class="nav-icon">🏠</span>
-                    <span>Главная</span>
-                </a>
-            </div>
+
+    <div class="card">
+        <h2>О цикле</h2>
+        <p style="margin-top: 1rem; color: #cfcfe0;">
+            Этот сайт — учебный хаб с серией консультаций для тех, кто начинает знакомство с языком программирования <strong>C#</strong>.
+            Материалы выстроены по шагам: от подготовки инструментов до написания и запуска собственных программ.
+        </p>
+        <p style="margin-top: 0.8rem; color: #cfcfe0;">
+            На каждой консультации собраны краткие пояснения, примеры и практические рекомендации. 
+            Проходите темы по порядку — так будет проще связать теорию с практикой и не пропустить важные основы.
+        </p>
+        <div class="badge-row">
+            <span class="badge">C#</span>
+            <span class="badge">Visual Studio Code</span>
+            <span class="badge">.NET</span>
+            <span class="badge">Практика</span>
+            <span class="badge">10 консультаций</span>
         </div>
-        <div class="nav-group">
-            <div class="nav-group-title">Консультации</div>
-            <div class="nav-item">
-                <a href="1.html">
-                    <span class="nav-icon">1</span>
-                    <span>Консультация 1</span>
-                </a>
-            </div>
-            <div class="nav-item">
-                <a href="2.html">
-                    <span class="nav-icon">2</span>
-                    <span>Консультация 2</span>
-                </a>
-            </div>
-            <div class="nav-item">
-                <a href="3.html">
-                    <span class="nav-icon">3</span>
-                    <span>Консультация 3</span>
-                </a>
-            </div>
-            <div class="nav-item">
-                <a href="4.html">
-                    <span class="nav-icon">4</span>
-                    <span>Консультация 4</span>
-                </a>
-            </div>
-            <div class="nav-item">
-                <a href="5.html">
-                    <span class="nav-icon">5</span>
-                    <span>Консультация 5</span>
-                </a>
-            </div>
-            <div class="nav-item">
-                <a href="6.html">
-                    <span class="nav-icon">6</span>
-                    <span>Консультация 6</span>
-                </a>
-            </div>
-            <div class="nav-item">
-                <a href="7.html">
-                    <span class="nav-icon">7</span>
-                    <span>Консультация 7</span>
-                </a>
-            </div>
-            <div class="nav-item">
-                <a href="8.html">
-                    <span class="nav-icon">8</span>
-                    <span>Консультация 8</span>
-                </a>
-            </div>
-            <div class="nav-item">
-                <a href="9.html">
-                    <span class="nav-icon">9</span>
-                    <span>Консультация 9</span>
-                </a>
-            </div>
-            <div class="nav-item">
-                <a href="10.html">
-                    <span class="nav-icon">10</span>
-                    <span>Консультация 10</span>
-                </a>
-            </div>
+    </div>
+
+    <div class="grid-2">
+        <div class="card">
+            <h2>Чему посвящён цикл</h2>
+            <ul class="feature-list">
+                <li><strong>Подготовка</strong> <span>Установка и настройка среды разработки для комфортной работы с C#.</span></li>
+                <li><strong>Основы</strong> <span>Синтаксис, переменные, типы данных, условия и циклы.</span></li>
+                <li><strong>Практика</strong> <span>Написание небольших программ и разбор типичных задач.</span></li>
+                <li><strong>Развитие</strong> <span>Переход от простых примеров к более структурированному коду.</span></li>
+            </ul>
         </div>
+
+        <div class="card">
+            <h2>Как работать с материалами</h2>
+            <ul class="feature-list">
+                <li><strong>Шаг 1</strong> <span>Откройте консультацию и прочитайте краткую теорию.</span></li>
+                <li><strong>Шаг 2</strong> <span>Повторите примеры у себя на компьютере.</span></li>
+                <li><strong>Шаг 3</strong> <span>Попробуйте изменить код и посмотреть на результат.</span></li>
+                <li><strong>Шаг 4</strong> <span>Переходите к следующей теме, когда текущая стала понятной.</span></li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="card">
+        <h2>Список консультаций</h2>
+        <div class="grid-2" style="margin-top: 1rem; margin-bottom: 0;">
+            <a href="1.html" class="wiki-link" style="display:flex; justify-content:space-between; border-radius: 0.8rem; padding: 1rem 1.2rem; text-decoration:none;">
+                <span><strong>Консультация 1.</strong> Установка и настройка VS Code</span>
+                <span>→</span>
+            </a>
+            <a href="2.html" class="wiki-link" style="display:flex; justify-content:space-between; border-radius: 0.8rem; padding: 1rem 1.2rem; text-decoration:none;">
+                <span><strong>Консультация 2.</strong> Переменные и типы данных</span>
+                <span>→</span>
+            </a>
+            <a href="3.html" class="wiki-link" style="display:flex; justify-content:space-between; border-radius: 0.8rem; padding: 1rem 1.2rem; text-decoration:none;">
+                <span><strong>Консультация 3.</strong> Операторы и выражения</span>
+                <span>→</span>
+            </a>
+            <a href="4.html" class="wiki-link" style="display:flex; justify-content:space-between; border-radius: 0.8rem; padding: 1rem 1.2rem; text-decoration:none;">
+                <span><strong>Консультация 4.</strong> Условные конструкции и ветвление</span>
+                <span>→</span>
+            </a>
+            <a href="5.html" class="wiki-link" style="display:flex; justify-content:space-between; border-radius: 0.8rem; padding: 1rem 1.2rem; text-decoration:none;">
+                <span><strong>Консультация 5.</strong> Циклы</span>
+                <span>→</span>
+            </a>
+            <a href="6.html" class="wiki-link" style="display:flex; justify-content:space-between; border-radius: 0.8rem; padding: 1rem 1.2rem; text-decoration:none;">
+                <span><strong>Консультация 6.</strong> Массивы и коллекции</span>
+                <span>→</span>
+            </a>
+            <a href="7.html" class="wiki-link" style="display:flex; justify-content:space-between; border-radius: 0.8rem; padding: 1rem 1.2rem; text-decoration:none;">
+                <span><strong>Консультация 7.</strong> Методы и параметры</span>
+                <span>→</span>
+            </a>
+            <a href="8.html" class="wiki-link" style="display:flex; justify-content:space-between; border-radius: 0.8rem; padding: 1rem 1.2rem; text-decoration:none;">
+                <span><strong>Консультация 8.</strong> Строки и форматирование</span>
+                <span>→</span>
+            </a>
+            <a href="9.html" class="wiki-link" style="display:flex; justify-content:space-between; border-radius: 0.8rem; padding: 1rem 1.2rem; text-decoration:none;">
+                <span><strong>Консультация 9.</strong> Основы ООП</span>
+                <span>→</span>
+            </a>
+            <a href="10.html" class="wiki-link" style="display:flex; justify-content:space-between; border-radius: 0.8rem; padding: 1rem 1.2rem; text-decoration:none;">
+                <span><strong>Консультация 10.</strong> Генерация случайных чисел</span>
+                <span>→</span>
+            </a>
+        </div>
+    </div>
+
+    <div class="footer">
+        <p>Учебный сайт-конспект по циклу консультаций «Основы C#»</p>
     </div>
 </div>
 
-<div class="mobile-menu-btn" onclick="document.getElementById('sidebar').classList.toggle('open')">
-    ☰ Меню
-</div>
-
-<script src="script.js"></script>
+<script src="sidebar.js"></script>
 </body>
 </html>
+

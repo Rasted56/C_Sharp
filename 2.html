@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="ru">
 <head>
     <link rel="stylesheet" href="12.css">
@@ -8,90 +8,7 @@
 </head>
 <body>
 
-<div class="sidebar" id="sidebar">
-    <div class="sidebar-header">
-        <h3>C#</h3>
-        <p>Коротко о главном</p>
-    </div>
-    <div class="sidebar-nav">
-        <div class="nav-group">
-            <div class="nav-group-title">Основное</div>
-            <div class="nav-item">
-                <a href="index.html">
-                    <span class="nav-icon">🏠</span>
-                    <span>Главная</span>
-                </a>
-            </div>
-        </div>
-        <div class="nav-group">
-            <div class="nav-group-title">Консультации</div>
-            <div class="nav-item">
-                <a href="1.html">
-                    <span class="nav-icon">1</span>
-                    <span>Консультация 1</span>
-                </a>
-            </div>
-            <div class="nav-item">
-                <a href="2.html">
-                    <span class="nav-icon">2</span>
-                    <span>Консультация 2</span>
-                </a>
-            </div>
-            <div class="nav-item">
-                <a href="3.html">
-                    <span class="nav-icon">3</span>
-                    <span>Консультация 3</span>
-                </a>
-            </div>
-            <div class="nav-item">
-                <a href="4.html">
-                    <span class="nav-icon">4</span>
-                    <span>Консультация 4</span>
-                </a>
-            </div>
-            <div class="nav-item">
-                <a href="5.html">
-                    <span class="nav-icon">5</span>
-                    <span>Консультация 5</span>
-                </a>
-            </div>
-            <div class="nav-item">
-                <a href="6.html">
-                    <span class="nav-icon">6</span>
-                    <span>Консультация 6</span>
-                </a>
-            </div>
-            <div class="nav-item">
-                <a href="7.html">
-                    <span class="nav-icon">7</span>
-                    <span>Консультация 7</span>
-                </a>
-            </div>
-            <div class="nav-item">
-                <a href="8.html">
-                    <span class="nav-icon">8</span>
-                    <span>Консультация 8</span>
-                </a>
-            </div>
-            <div class="nav-item">
-                <a href="9.html">
-                    <span class="nav-icon">9</span>
-                    <span>Консультация 9</span>
-                </a>
-            </div>
-            <div class="nav-item">
-                <a href="10.html">
-                    <span class="nav-icon">10</span>
-                    <span>Консультация 10</span>
-                </a>
-            </div>
-        </div>
-    </div>
-</div>
-
-<div class="mobile-menu-btn" onclick="document.getElementById('sidebar').classList.toggle('open')">
-    ☰ Меню
-</div>
+<div id="sidebar-root"></div>
 
 <!-- ОСНОВНОЙ КОНТЕНТ -->
 <div class="main-content">
@@ -150,6 +67,12 @@ b = <span class="num">10</span>;
         <div class="quote-block">
             Отдельно про <code>string</code>: это ссылочный тип, но он <strong>неизменяемый</strong> (<em>immutable</em>) — операции создают новую строку. Это часто удивляет новичков, стоит показать на примере.
         </div>
+
+        <p style="margin-top:0.75rem;">Ссылочную семантику проще всего показать на массиве (подробно массивы разберём в теме 6, здесь он нужен только для демонстрации):</p>
+        <div class="code-block"><span class="kw">int</span>[] arr1 = { <span class="num">1</span>, <span class="num">2</span>, <span class="num">3</span> };
+<span class="kw">int</span>[] arr2 = arr1;      <span class="cmt">// копируется ссылка, а не сам массив</span>
+arr2[<span class="num">0</span>] = <span class="num">99</span>;
+<span class="type">Console</span>.<span class="fn">WriteLine</span>(arr1[<span class="num">0</span>]); <span class="cmt">// 99 — arr1 и arr2 указывают на один массив</span></div>
     </div>
 
     <!-- 3. ОСНОВНЫЕ ТИПЫ ДАННЫХ -->
@@ -180,7 +103,7 @@ b = <span class="num">10</span>;
         <ul class="feature-list">
             <li><strong>bool</strong><span><code>true</code>/<code>false</code>, без приведения к числу (в отличие от C/C++)</span></li>
             <li><strong>char</strong><span>один символ в одинарных кавычках: <code>'A'</code>, <code>'5'</code>, <code>'\n'</code></span></li>
-            <li><strong>string</strong><span>последовательность символов в двойных кавычках; <code>null</code> допустим</span></li>
+            <li><strong>string</strong><span>последовательность символов в двойных кавычках; технически <code>null</code> возможен, но в современных проектах <code>string</code> по умолчанию non-nullable, а для nullable-строки используется <code>string?</code></span></li>
         </ul>
 
         <div class="badge-row" style="margin-top:1rem;">
@@ -227,19 +150,26 @@ count = <span class="num">10</span>;             <span class="cmt">// присв
         <div class="code-block"><span class="kw">double</span> d = <span class="num">9.99</span>;
 <span class="kw">int</span> i = (<span class="kw">int</span>)d;  <span class="cmt">// 9 — дробная часть отбрасывается</span></div>
         <div class="quote-block" style="margin-top:1rem;">
-            <strong>Важно:</strong> при переполнении (например, <code>(byte)300</code>) результат «заворачивается» — стоит упомянуть, что есть <code>checked</code>/<code>unchecked</code>, но на базовом уровне достаточно знать о риске.
+            <strong>Важно:</strong> при переполнении результат «заворачивается». Для константы компилятор сам поймает ошибку, а для переменной значение обрежется:
+            <div class="code-block" style="margin-top:0.6rem;"><span class="kw">int</span> x = <span class="num">300</span>;
+<span class="kw">byte</span> b = (<span class="kw">byte</span>)x;              <span class="cmt">// 44 — старшие биты потеряны</span>
+<span class="kw">byte</span> c = <span class="kw">unchecked</span>((<span class="kw">byte</span>)<span class="num">300</span>); <span class="cmt">// 44 — проверка отключена вручную</span></div>
+            На базовом уровне достаточно знать о риске и о существовании <code>checked</code>/<code>unchecked</code>.
         </div>
 
         <h3 style="margin-top:1.25rem;">Преобразование строк</h3>
         <div class="code-block"><span class="kw">string</span> s = <span class="str">"123"</span>;
 <span class="kw">int</span> a = <span class="kw">int</span>.<span class="fn">Parse</span>(s);        <span class="cmt">// бросает исключение, если строка не число</span>
-<span class="kw">bool</span> ok = <span class="kw">int</span>.<span class="fn">TryParse</span>(s, <span class="kw">out</span> <span class="kw">int</span> b); <span class="cmt">// безопасный вариант: ok = true, b = 123</span></div>
+<span class="kw">int</span> b;
+<span class="kw">bool</span> ok = <span class="kw">int</span>.<span class="fn">TryParse</span>(s, <span class="kw">out</span> b); <span class="cmt">// безопасный вариант: ok = true, b = 123</span></div>
+        <p class="subtitle" style="font-size:0.85rem; margin-top:0.5rem; color:var(--text-dim);"><code>out</code> — параметр, через который метод возвращает дополнительный результат (подробно — в теме 7).</p>
 
         <h3 style="margin-top:1.25rem;">Convert</h3>
         <p>Универсальный класс для преобразований между базовыми типами:</p>
         <div class="code-block"><span class="kw">int</span> n = <span class="type">Convert</span>.<span class="fn">ToInt32</span>(<span class="str">"42"</span>);
-<span class="kw">double</span> d = <span class="type">Convert</span>.<span class="fn">ToDouble</span>(<span class="str">"3.5"</span>);
+<span class="kw">double</span> d = <span class="type">Convert</span>.<span class="fn">ToDouble</span>(<span class="str">"3,5"</span>);   <span class="cmt">// в русской локали — запятая</span>
 <span class="kw">string</span> s = <span class="type">Convert</span>.<span class="fn">ToString</span>(<span class="num">100</span>);</div>
+        <p class="subtitle" style="font-size:0.85rem; margin-top:0.5rem; color:var(--text-dim);">В локали, где дробная часть отделяется точкой, понадобится <code>"3.5"</code>. Как задавать культуру явно, разберём в теме 8.</p>
 
         <p style="margin-top:0.75rem;"><strong>Отличия, которые стоит проговорить:</strong></p>
         <ul class="feature-list">
@@ -249,7 +179,7 @@ count = <span class="num">10</span>;             <span class="cmt">// присв
         </ul>
 
         <div class="quote-block">
-            Приведение ссылочных типов (<code>as</code>, <code>is</code>) — только упомянуть, подробно на теме ООП.
+            Приведение ссылочных типов: <code>is</code> — проверка типа, <code>as</code> — безопасное приведение; подробно на теме ООП.
         </div>
     </div>
 
@@ -259,11 +189,11 @@ count = <span class="num">10</span>;             <span class="cmt">// присв
         <p>Практически важный сценарий:</p>
         <div class="code-block"><span class="type">Console</span>.<span class="fn">Write</span>(<span class="str">"Введите возраст: "</span>);
 <span class="kw">string</span> input = <span class="type">Console</span>.<span class="fn">ReadLine</span>();
-<span class="kw">if</span> (<span class="kw">int</span>.<span class="fn">TryParse</span>(input, <span class="kw">out</span> <span class="kw">int</span> age))
-    <span class="type">Console</span>.<span class="fn">WriteLine</span>($<span class="str">"Вам {age} лет"</span>);
-<span class="kw">else</span>
-    <span class="type">Console</span>.<span class="fn">WriteLine</span>(<span class="str">"Это не число"</span>);</div>
-        <p class="subtitle" style="font-size:0.85rem; margin-top:0.5rem; color:var(--text-dim);">Здесь сразу связываются темы: <code>string</code>, <code>TryParse</code>, <code>if</code>, интерполяция строк.</p>
+<span class="kw">int</span> age;
+<span class="kw">bool</span> ok = <span class="kw">int</span>.<span class="fn">TryParse</span>(input, <span class="kw">out</span> age);
+<span class="type">Console</span>.<span class="fn">WriteLine</span>(ok);      <span class="cmt">// true или false</span>
+<span class="type">Console</span>.<span class="fn">WriteLine</span>(age);     <span class="cmt">// 0, если ввод не число</span></div>
+        <p class="subtitle" style="font-size:0.85rem; margin-top:0.5rem; color:var(--text-dim);">Разбор <code>true</code>/<code>false</code> через <code>if</code> и вывод через интерполяцию строк будут в следующих темах. В проектах с включённым nullable-контекстом <code>Console.ReadLine()</code> возвращает <code>string?</code> — это ещё одна причина проверять ввод.</p>
     </div>
 
     <!-- 7. ПРАКТИЧЕСКИЕ ЗАДАНИЯ -->
@@ -273,15 +203,15 @@ count = <span class="num">10</span>;             <span class="cmt">// присв
             <div>
                 <ul class="feature-list">
                     <li><strong>1</strong><span>Объявить переменные всех основных типов и вывести их значения с подписями.</span></li>
-                    <li><strong>2</strong><span>Посчитать сумму двух чисел, введённых пользователем (с обработкой неверного ввода через <code>TryParse</code>).</span></li>
+                    <li><strong>2</strong><span>Посчитать сумму двух чисел, введённых пользователем, используя <code>TryParse</code>; вывести, удалось ли разобрать каждое число.</span></li>
                     <li><strong>3</strong><span>Продемонстрировать разницу значимого и ссылочного типа на примере <code>int</code> и массива (как в разделе 2).</span></li>
                 </ul>
             </div>
             <div>
                 <ul class="feature-list">
-                    <li><strong>4</strong><span>Вычислить площадь круга по радиусу; сравнить результат в <code>double</code> и <code>decimal</code> для денежного примера.</span></li>
+                    <li><strong>4</strong><span>Вычислить площадь круга по радиусу (π ≈ 3.14) в <code>double</code>; отдельно посчитать стоимость товара в <code>decimal</code> и сравнить поведение типов.</span></li>
                     <li><strong>5</strong><span>Объяснить, что выведет <code>Console.WriteLine(0.1 + 0.2);</code> и почему.</span></li>
-                    <li><strong>6</strong><span>Перевести температуру из Цельсия в Фаренгейт (дробные числа, форматирование).</span></li>
+                    <li><strong>6</strong><span>Перевести температуру из Цельсия в Фаренгейт (дробные числа).</span></li>
                 </ul>
             </div>
         </div>
@@ -291,14 +221,14 @@ count = <span class="num">10</span>;             <span class="cmt">// присв
     <div class="card">
         <h2>8. Типичные ошибки и вопросы новичков</h2>
         <ul class="feature-list">
-            <li><strong>Parse("abc")</strong><span>падает — учимся использовать <code>TryParse</code> или <code>try/catch</code> (последнее — на будущей теме).</span></li>
+            <li><strong>int.Parse("abc")</strong><span>падает (<code>FormatException</code>); при переполнении — <code>OverflowException</code>. Поэтому используем <code>TryParse</code> или <code>try/catch</code> (последнее — на будущей теме).</span></li>
             <li><strong>= и ==</strong><span>путаница — присваивание vs сравнение.</span></li>
             <li><strong>5 / 2</strong><span>деление целых даёт <code>2</code>, а не <code>2.5</code>; нужно <code>5.0 / 2</code> или приведение.</span></li>
             <li><strong>double для денег</strong><span>объяснить, почему это плохо, и показать <code>decimal</code>.</span></li>
             <li><strong>var</strong><span>это не «динамический тип» — частая ошибка понимания.</span></li>
             <li><strong>char vs string</strong><span>одинарные vs двойные кавычки.</span></li>
             <li><strong>Неинициализированная</strong><span>локальная переменная — ошибка компиляции, а не <code>null</code>/<code>0</code>.</span></li>
-            <li><strong>Культура</strong><span>разделитель дробной части — <code>double.Parse("3.5")</code> может вести себя по-разному в разных локалях; упомянуть <code>CultureInfo.InvariantCulture</code>.</span></li>
+            <li><strong>Культура</strong><span>разделитель дробной части — <code>double.Parse("3.5")</code> может вести себя по-разному в разных локалях; явное указание <code>CultureInfo.InvariantCulture</code> разберём в теме 8.</span></li>
         </ul>
     </div>
 
@@ -311,7 +241,16 @@ count = <span class="num">10</span>;             <span class="cmt">// присв
             <strong>Следующая консультация</strong> — операторы и выражения (арифметика, логика, сравнения, работа со строками).
         </div>
 		        <div class="quote-block">
-				<a href="Памятки/Тема2.docx" style="color:#A179DC">  Памятка </a>
+				<a href="Презентации/2Тема.pptx" style="color:#A179DC">Презентация к теме 2</a>
+        </div>
+    </div>
+
+    <div class="card">
+        <h2>Навигация</h2>
+        <div style="margin-top: 1rem; display:flex; gap: 0.8rem; flex-wrap: wrap;">
+            <a class="wiki-link" href="index.html">← На главную</a>
+            <a class="wiki-link" href="1.html" style="background:#2f2f3d; border:1px solid #3e3e52;">← Предыдущая</a>
+            <a class="wiki-link" href="3.html" style="background:#2f2f3d; border:1px solid #3e3e52;">Следующая консультация →</a>
         </div>
     </div>
 
@@ -322,6 +261,6 @@ count = <span class="num">10</span>;             <span class="cmt">// присв
 
 </div>
 
-<script src="script.js"></script>
+<script src="sidebar.js"></script>
 </body>
 </html>

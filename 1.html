@@ -1,75 +1,176 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="ru">
 <head>
     <link rel="stylesheet" href="12.css">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Консультация 1</title>
+    <title>Консультация 1 — Установка и настройка VS Code</title>
 </head>
 <body>
 
-<!-- БОКОВАЯ ПАНЕЛЬ -->
-<div class="sidebar" id="sidebar">
-    <div class="sidebar-header">
-        <h3>C#</h3>
-        <p>Коротко о главном</p>
-    </div>
-    <div class="sidebar-nav">
-        <div class="nav-group">
-            <div class="nav-group-title">Основное</div>
-            <div class="nav-item">
-                <a href="index.html">
-                    <span class="nav-icon">🏠</span>
-                    <span>Главная</span>
-                </a>
-            </div>
-        </div>
-        <div class="nav-group">
-            <div class="nav-group-title">Консультации</div>
-            <div class="nav-item">
-                <a href="1.html"><span class="nav-icon">1</span><span>Консультация 1</span></a>
-            </div>
-            <div class="nav-item">
-                <a href="2.html"><span class="nav-icon">2</span><span>Консультация 2</span></a>
-            </div>
-            <div class="nav-item">
-                <a href="3.html"><span class="nav-icon">3</span><span>Консультация 3</span></a>
-            </div>
-            <div class="nav-item">
-                <a href="4.html"><span class="nav-icon">4</span><span>Консультация 4</span></a>
-            </div>
-            <div class="nav-item">
-                <a href="5.html"><span class="nav-icon">5</span><span>Консультация 5</span></a>
-            </div>
-            <div class="nav-item">
-                <a href="6.html"><span class="nav-icon">6</span><span>Консультация 6</span></a>
-            </div>
-            <div class="nav-item">
-                <a href="7.html"><span class="nav-icon">7</span><span>Консультация 7</span></a>
-            </div>
-            <div class="nav-item">
-                <a href="8.html"><span class="nav-icon">8</span><span>Консультация 8</span></a>
-            </div>
-            <div class="nav-item">
-                <a href="9.html"><span class="nav-icon">9</span><span>Консультация 9</span></a>
-            </div>
-            <div class="nav-item active">
-                <a href="10.html"><span class="nav-icon">10</span><span>Консультация 10</span></a>
-            </div>
-        </div>
-    </div>
-</div>
+<div id="sidebar-root"></div>
 
-<div class="mobile-menu-btn" onclick="document.getElementById('sidebar').classList.toggle('open')">
-    ☰ Меню
-</div>
 <!-- ОСНОВНОЙ КОНТЕНТ -->
 <div class="main-content">
 
     <div class="page-header">
-        <h1>Консультация 1.Начало работы в C# </h1>
-        <p class="subtitle"></p>
+        <h1>Консультация 1. Установка и настройка VS Code</h1>
+        <p class="subtitle">Подготавливаем рабочее окружение для разработки на C#</p>
     </div>
-<script src="script.js"></script>
+
+    <div class="card">
+        <h2>Цель консультации</h2>
+        <p style="margin-top: 1rem; color: #cfcfe0;">
+            На этом занятии мы подготовим компьютер к работе с языком <strong>C#</strong>: установим редактор кода
+            <strong>Visual Studio Code</strong>, добавим нужные расширения и проверим, что всё готово для запуска первой программы.
+        </p>
+        <div class="badge-row">
+            <span class="badge">VS Code</span>
+            <span class="badge">.NET SDK</span>
+            <span class="badge">C# Dev Kit</span>
+            <span class="badge">Терминал</span>
+        </div>
+    </div>
+
+    <div class="grid-2">
+        <div class="card">
+            <h2>Что понадобится</h2>
+            <ul class="feature-list">
+                <li><strong>ПК</strong> <span>Компьютер с Windows, macOS или Linux и доступом в интернет.</span></li>
+                <li><strong>VS Code</strong> <span>Бесплатный редактор кода от Microsoft.</span></li>
+                <li><strong>.NET SDK</strong> <span>Набор инструментов для компиляции и запуска программ на C#.</span></li>
+                <li><strong>10–20 мин</strong> <span>Примерное время на базовую установку и проверку.</span></li>
+            </ul>
+        </div>
+
+        <div class="card">
+            <h2>Результат</h2>
+            <ul class="feature-list">
+                <li><strong>Редактор</strong> <span>VS Code установлен и готов к работе.</span></li>
+                <li><strong>Поддержка C#</strong> <span>Расширения для C# подключены.</span></li>
+                <li><strong>SDK</strong> <span>Команда <code>dotnet</code> работает в терминале.</span></li>
+                <li><strong>Готовность</strong> <span>Можно создавать и запускать проекты на C#.</span></li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="card">
+        <h2>Шаг 1. Установка Visual Studio Code</h2>
+        <ul class="feature-list">
+            <li><strong>1.</strong> <span>Перейдите на официальный сайт <strong>code.visualstudio.com</strong> и скачайте версию для вашей системы.</span></li>
+            <li><strong>2.</strong> <span>Запустите установщик и следуйте подсказкам.</span></li>
+            <li><strong>3.</strong> <span>На Windows удобно отметить пункты «Добавить в PATH» и «Открыть с помощью Code» (если они предлагаются).</span></li>
+            <li><strong>4.</strong> <span>После установки откройте VS Code и убедитесь, что редактор запускается без ошибок.</span></li>
+        </ul>
+        <div class="quote-block">
+            Совет: скачивайте VS Code только с официального сайта, чтобы избежать лишних программ и устаревших версий.
+        </div>
+    </div>
+
+    <div class="card">
+        <h2>Шаг 2. Установка .NET SDK</h2>
+        <p style="margin-top: 1rem; color: #cfcfe0;">
+            Для работы с C# нужен <strong>.NET SDK</strong>. Именно он позволяет создавать проекты, собирать и запускать программы.
+        </p>
+        <ul class="feature-list">
+            <li><strong>1.</strong> <span>Скачайте актуальную LTS-версию .NET SDK с официального сайта Microsoft.</span></li>
+            <li><strong>2.</strong> <span>Установите SDK, затем перезапустите VS Code и терминал.</span></li>
+            <li><strong>3.</strong> <span>Проверьте установку командой в терминале:</span></li>
+        </ul>
+        <div class="code-block"><span class="fn">dotnet</span> --version</div>
+        <p style="color: #cfcfe0;">Если в ответ отображается номер версии (например, <code>8.0.xxx</code> или <code>10.0.xxx</code>), значит SDK установлен корректно.</p>
+    </div>
+
+    <div class="card">
+        <h2>Шаг 3. Установка расширений для C#</h2>
+        <p style="margin-top: 1rem; color: #cfcfe0;">
+            Расширения добавляют в VS Code подсветку синтаксиса, подсказки, проверку ошибок и удобные инструменты запуска.
+        </p>
+        <div class="grid-2" style="margin-top: 1rem; margin-bottom: 0;">
+            <div class="quote-block" style="margin: 0;">
+                <strong style="color:#e8ddf8;">C# Dev Kit</strong><br>
+                Основной набор инструментов для работы с проектами C# в VS Code: шаблоны, запуск, навигация и удобная поддержка решения.
+            </div>
+            <div class="quote-block" style="margin: 0;">
+                <strong style="color:#e8ddf8;">C# (Microsoft)</strong><br>
+                Базовая языковая поддержка: подсветка, автодополнение, переходы по коду и диагностика ошибок.
+            </div>
+        </div>
+        <ul class="feature-list">
+            <li><strong>Как установить</strong> <span>Откройте вкладку <strong>Extensions</strong> (Ctrl+Shift+X), введите <code>C# Dev Kit</code> и нажмите <strong>Install</strong>.</span></li>
+            <li><strong>Проверка</strong> <span>После установки VS Code может предложить перезагрузку — согласитесь.</span></li>
+        </ul>
+    </div>
+
+    <div class="card">
+        <h2>Шаг 4. Полезные настройки VS Code</h2>
+        <div class="grid-3" style="margin-top: 1rem;">
+            <div class="stat-item" style="text-align:left;">
+                <div class="stat-number" style="font-size:1.1rem;">Автосохранение</div>
+                <div class="stat-label" style="font-size:0.85rem; margin-top:0.5rem; color:#cfcfe0;">
+                    Включите <code>File → Auto Save</code>, чтобы не терять изменения в коде.
+                </div>
+            </div>
+            <div class="stat-item" style="text-align:left;">
+                <div class="stat-number" style="font-size:1.1rem;">Терминал</div>
+                <div class="stat-label" style="font-size:0.85rem; margin-top:0.5rem; color:#cfcfe0;">
+                    Открывайте встроенный терминал через <code>Ctrl + `</code> — он нужен для команд <code>dotnet</code>.
+                </div>
+            </div>
+            <div class="stat-item" style="text-align:left;">
+                <div class="stat-number" style="font-size:1.1rem;">Форматирование</div>
+                <div class="stat-label" style="font-size:0.85rem; margin-top:0.5rem; color:#cfcfe0;">
+                    Включите форматирование при сохранении (<code>Format On Save</code>) для аккуратного кода.
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card">
+        <h2>Шаг 5. Проверка окружения</h2>
+        <p style="margin-top: 1rem; color: #cfcfe0;">
+            Создадим тестовый консольный проект, чтобы убедиться, что всё настроено правильно.
+        </p>
+        <div class="code-block"><span class="fn">dotnet</span> new console -n HelloCSharp
+<span class="fn">cd</span> HelloCSharp
+<span class="fn">dotnet</span> run</div>
+        <p style="color: #cfcfe0;">
+            После запуска в терминале должно появиться сообщение:
+        </p>
+        <div class="code-block">Hello, World!</div>
+        <div class="quote-block">
+            Если команда <code>dotnet</code> не распознаётся, сначала перезапустите терминал и VS Code и проверьте, что путь к SDK добавлен в <code>PATH</code>. Если это не помогло — переустановите .NET SDK.
+        </div>
+    </div>
+
+    <div class="card">
+        <h2>Мини-шпаргалка команд</h2>
+        <ul class="feature-list">
+            <li><strong><code>dotnet --version</code></strong> <span>Проверить установленную версию SDK.</span></li>
+            <li><strong><code>dotnet new console -n MyApp</code></strong> <span>Создать новый консольный проект.</span></li>
+            <li><strong><code>dotnet run</code></strong> <span>Запустить проект из текущей папки.</span></li>
+            <li><strong><code>dotnet build</code></strong> <span>Собрать проект и проверить ошибки компиляции.</span></li>
+        </ul>
+    </div>
+
+    <div class="card">
+        <h2>Итоги</h2>
+        <p style="margin-top: 1rem; color: #cfcfe0;">
+            Рабочее окружение готово: установлен VS Code, подключена поддержка C# и проверен запуск проекта через .NET SDK.
+            На следующей консультации можно переходить к структуре программы и первым конструкциям языка C#.
+        </p>
+        <div style="margin-top: 1rem; display:flex; gap: 0.8rem; flex-wrap: wrap;">
+            <a class="wiki-link" href="index.html">← На главную</a>
+            <a class="wiki-link" href="2.html" style="background:#2f2f3d; border:1px solid #3e3e52;">Следующая консультация →</a>
+        </div>
+    </div>
+
+    <div class="footer">
+        <p>Консультация 1 — Установка и настройка VS Code</p>
+    </div>
+</div>
+
+<script src="sidebar.js"></script>
 </body>
 </html>
+

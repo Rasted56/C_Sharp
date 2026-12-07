@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="ru">
 <head>
     <link rel="stylesheet" href="12.css">
@@ -8,91 +8,7 @@
 </head>
 <body>
 
-<!-- БОКОВАЯ ПАНЕЛЬ -->
-<div class="sidebar" id="sidebar">
-    <div class="sidebar-header">
-        <h3>C#</h3>
-        <p>Коротко о главном</p>
-    </div>
-    <div class="sidebar-nav">
-        <div class="nav-group">
-            <div class="nav-group-title">Основное</div>
-            <div class="nav-item">
-                <a href="index.html">
-                    <span class="nav-icon">🏠</span>
-                    <span>Главная</span>
-                </a>
-            </div>
-        </div>
-        <div class="nav-group">
-            <div class="nav-group-title">Консультации</div>
-            <div class="nav-item">
-                <a href="1.html">
-                    <span class="nav-icon">1</span>
-                    <span>Консультация 1</span>
-                </a>
-            </div>
-            <div class="nav-item">
-                <a href="2.html">
-                    <span class="nav-icon">2</span>
-                    <span>Консультация 2</span>
-                </a>
-            </div>
-            <div class="nav-item">
-                <a href="3.html">
-                    <span class="nav-icon">3</span>
-                    <span>Консультация 3</span>
-                </a>
-            </div>
-            <div class="nav-item active">
-                <a href="4.html">
-                    <span class="nav-icon">4</span>
-                    <span>Консультация 4</span>
-                </a>
-            </div>
-            <div class="nav-item">
-                <a href="5.html">
-                    <span class="nav-icon">5</span>
-                    <span>Консультация 5</span>
-                </a>
-            </div>
-            <div class="nav-item">
-                <a href="6.html">
-                    <span class="nav-icon">6</span>
-                    <span>Консультация 6</span>
-                </a>
-            </div>
-            <div class="nav-item">
-                <a href="7.html">
-                    <span class="nav-icon">7</span>
-                    <span>Консультация 7</span>
-                </a>
-            </div>
-            <div class="nav-item">
-                <a href="8.html">
-                    <span class="nav-icon">8</span>
-                    <span>Консультация 8</span>
-                </a>
-            </div>
-            <div class="nav-item">
-                <a href="9.html">
-                    <span class="nav-icon">9</span>
-                    <span>Консультация 9</span>
-                </a>
-            </div>
-            <div class="nav-item">
-                <a href="10.html">
-                    <span class="nav-icon">10</span>
-                    <span>Консультация 10</span>
-                </a>
-            </div>
-        </div>
-    </div>
-</div>
-
-<div class="mobile-menu-btn" onclick="document.getElementById('sidebar').classList.toggle('open')">
-    ☰ Меню
-</div>
+<div id="sidebar-root"></div>
 
 <!-- ОСНОВНОЙ КОНТЕНТ -->
 <div class="main-content">
@@ -197,7 +113,7 @@
 }</div>
 
         <div class="quote-block">
-            <strong>Критически важное правило:</strong> условия проверяются сверху вниз, и выполняется только первая подходящая ветвь. Поэтому порядок имеет значение: если поменять местами <code>&gt;= 60</code> и <code>&gt;= 75</code>, ветка «Хорошо» станет недостижимой для значений 75–89 (они попадут в <code>&gt;= 60</code>). Это стоит показать на конкретном примере — типичная ошибка новичков.
+            <strong>Критически важное правило:</strong> условия проверяются сверху вниз, и выполняется только первая подходящая ветвь. Поэтому порядок имеет значение: если поставить <code>&gt;= 60</code> раньше <code>&gt;= 75</code>, ветка «Хорошо» станет недостижимой вообще — все значения от 75 и выше перехватит <code>&gt;= 60</code>. Это стоит показать на конкретном примере — типичная ошибка новичков.
         </div>
 
         <p style="margin-top:0.75rem;"><strong>Альтернатива — независимые <code>if</code></strong> (каждый проверяется отдельно). Разница:</p>
@@ -211,9 +127,12 @@
     <!-- 5. ВЛОЖЕННЫЕ УСЛОВИЯ -->
     <div class="card">
         <h2>5. Вложенные условия</h2>
-        <div class="code-block"><span class="kw">if</span> (user != <span class="kw">null</span>)
+        <div class="code-block"><span class="kw">bool</span> userExists = <span class="kw">true</span>;
+<span class="kw">bool</span> isActive = <span class="kw">false</span>;
+
+<span class="kw">if</span> (userExists)
 {
-    <span class="kw">if</span> (user.IsActive)
+    <span class="kw">if</span> (isActive)
     {
         <span class="type">Console</span>.<span class="fn">WriteLine</span>(<span class="str">"Добро пожаловать"</span>);
     }
@@ -228,21 +147,29 @@
 }</div>
 
         <div class="quote-block">
-            Вложенность глубже 2–3 уровней — сигнал, что стоит подумать о рефакторинге (ранний выход, объединение условий, выделение метода). Проговорить это сразу, чтобы не приучать к «лесенкам».
+            Вложенность глубже 2–3 уровней — сигнал, что стоит подумать о рефакторинге (объединение условий, выделение метода). Проговорить это сразу, чтобы не приучать к «лесенкам».
         </div>
 
-        <p style="margin-top:0.75rem;"><strong>Ранний выход (guard clauses):</strong></p>
-        <div class="code-block"><span class="kw">if</span> (user == <span class="kw">null</span>) { <span class="type">Console</span>.<span class="fn">WriteLine</span>(<span class="str">"Не найден"</span>); <span class="kw">return</span>; }
-<span class="kw">if</span> (!user.IsActive) { <span class="type">Console</span>.<span class="fn">WriteLine</span>(<span class="str">"Заблокирован"</span>); <span class="kw">return</span>; }
-<span class="type">Console</span>.<span class="fn">WriteLine</span>(<span class="str">"Добро пожаловать"</span>);</div>
-        <p style="margin-top:0.75rem;">Показываем как более читаемую альтернативу вложенности.</p>
+        <p style="margin-top:0.75rem;"><strong>Тот же сценарий без вложенности</strong> — цепочка <code>else if</code>:</p>
+        <div class="code-block"><span class="kw">if</span> (!userExists)
+    <span class="type">Console</span>.<span class="fn">WriteLine</span>(<span class="str">"Не найден"</span>);
+<span class="kw">else</span> <span class="kw">if</span> (!isActive)
+    <span class="type">Console</span>.<span class="fn">WriteLine</span>(<span class="str">"Заблокирован"</span>);
+<span class="kw">else</span>
+    <span class="type">Console</span>.<span class="fn">WriteLine</span>(<span class="str">"Добро пожаловать"</span>);</div>
+        <p style="margin-top:0.75rem;">Когда внутри метода появится <code>return</code> (тема 7), этот приём превратится в «ранний выход» (guard clauses).</p>
     </div>
 
     <!-- 6. ЛОГИЧЕСКИЕ СВЯЗКИ -->
     <div class="card">
         <h2>6. Логические связки в условиях</h2>
         <p>Условия можно комбинировать через <code>&amp;&amp;</code>, <code>||</code>, <code>!</code> (тема 3). Примеры:</p>
-        <div class="code-block"><span class="kw">if</span> (age &gt;= <span class="num">18</span> &amp;&amp; hasTicket) { ... }
+        <div class="code-block"><span class="kw">int</span> age = <span class="num">20</span>;
+<span class="kw">bool</span> hasTicket = <span class="kw">true</span>;
+<span class="kw">string</span> role = <span class="str">"admin"</span>;
+<span class="kw">bool</span> isBlocked = <span class="kw">false</span>;
+
+<span class="kw">if</span> (age &gt;= <span class="num">18</span> &amp;&amp; hasTicket) { ... }
 <span class="kw">if</span> (role == <span class="str">"admin"</span> || role == <span class="str">"moderator"</span>) { ... }
 <span class="kw">if</span> (!isBlocked) { ... }</div>
 
@@ -276,7 +203,7 @@
         <p style="margin-top:0.75rem;"><strong>Ключевые правила C#:</strong></p>
         <ul class="feature-list">
             <li><strong>case</strong><span>константные значения, совместимые по типу с выражением <code>switch</code></span></li>
-            <li><strong>break</strong><span>обязателен в конце непустой ветви (в C# нет «проваливания» по умолчанию, как в C)</span></li>
+            <li><strong>break</strong><span>непустая ветвь должна завершаться <code>break</code>, <code>return</code> или <code>throw</code> (чаще всего — <code>break</code>); «проваливания» по умолчанию, как в C, нет</span></li>
             <li><strong>default</strong><span>необязателен, но полезен как «страховка»</span></li>
         </ul>
 
@@ -290,7 +217,7 @@
 
     <!-- 8. SWITCH-ВЫРАЖЕНИЕ -->
     <div class="card">
-        <h2>8. switch-выражение (C# 8+)</h2>
+        <h2>8. switch-выражение (C# 8+, логические паттерны — C# 9+)</h2>
         <p>Современный и компактный вариант, возвращает значение:</p>
         <div class="code-block"><span class="kw">string</span> dayName = day <span class="kw">switch</span>
 {
@@ -304,8 +231,8 @@
         <p style="margin-top:0.75rem;"><strong>Что важно:</strong></p>
         <ul class="feature-list">
             <li><strong>_</strong><span>«любой другой случай» (<em>discard</em>, аналог <code>default</code>)</span></li>
-            <li><strong>or, and, not</strong><span>логические паттерны</span></li>
-            <li><strong>Порядок</strong><span>ветви взаимоисключающие, порядок проверки — сверху вниз</span></li>
+            <li><strong>or, and, not</strong><span>логические паттерны (C# 9+)</span></li>
+            <li><strong>Порядок</strong><span>ветви проверяются сверху вниз, срабатывает первая подходящая; пересекающиеся или недостижимые ветви компилятор может предупредить</span></li>
             <li><strong>Исключение</strong><span>если ни одна ветвь не подошла и нет <code>_</code> — исключение во время выполнения</span></li>
         </ul>
 
@@ -318,7 +245,9 @@
     <div class="card">
         <h2>9. Pattern matching — кратко</h2>
         <p><code>switch</code> умеет работать не только с константами, но и с паттернами:</p>
-        <div class="code-block"><span class="kw">switch</span> (obj)
+        <div class="code-block"><span class="kw">object</span> obj = <span class="num">5</span>;
+
+<span class="kw">switch</span> (obj)
 {
     <span class="kw">case</span> <span class="kw">int</span> n <span class="kw">when</span> n &gt; <span class="num">0</span>:
         <span class="type">Console</span>.<span class="fn">WriteLine</span>($<span class="str">"Положительное целое: {n}"</span>);
@@ -356,7 +285,7 @@
             </div>
             <div>
                 <ul class="feature-list">
-                    <li><strong>5</strong><span>Переписать задачу 1 через switch-выражение с pattern matching (<code>case &gt; 0</code>, <code>case &lt; 0</code>, <code>case 0</code> — подсказать синтаксис).</span></li>
+                    <li><strong>5</strong><span>Переписать задачу 1 через <code>switch</code>-выражение с pattern matching: <code>&gt; 0 =&gt; ...</code>, <code>&lt; 0 =&gt; ...</code>, <code>0 =&gt; ...</code>, <code>_ =&gt; ...</code> (подсказать синтаксис).</span></li>
                     <li><strong>6</strong><span>Определить время года по номеру месяца: сначала через <code>if</code>/<code>else if</code>, потом через <code>switch</code> с несколькими <code>case</code>; сравнить читаемость.</span></li>
                     <li><strong>7</strong><span>Найти и исправить ошибку в коде с «висячим else» (заранее подготовленный пример).</span></li>
                 </ul>
@@ -373,8 +302,8 @@
             <li><strong>Забытый break</strong><span>в <code>switch</code> — ошибка компиляции (в C# это плюс, но новичка пугает).</span></li>
             <li><strong>«Висячий else»</strong><span>без скобок относится не к тому <code>if</code>.</span></li>
             <li><strong>switch по диапазону</strong><span>по неконстантным значениям — например, по диапазону; нужно <code>if</code> или pattern matching.</span></li>
-            <li><strong>Пустой default</strong><span>отсутствие <code>default</code> — забыли обработать «всё остальное».</span></li>
-            <li><strong>Регистр строк</strong><span>сравнение строк без учёта регистра — <code>"Admin" != "admin"</code>; упомянуть <code>StringComparison.OrdinalIgnoreCase</code>.</span></li>
+            <li><strong>Нет default</strong><span>отсутствие <code>default</code> — забыли обработать «всё остальное».</span></li>
+            <li><strong>Регистр строк</strong><span>сравнение строк без учёта регистра — <code>"Admin" != "admin"</code>; подробнее о <code>StringComparison</code> — в теме 8.</span></li>
             <li><strong>Глубокая вложенность</strong><span>слишком глубокая вложенность — не читается; показать ранний выход.</span></li>
             <li><strong>if (flag == true)</strong><span>избыточно, достаточно <code>if (flag)</code>.</span></li>
             <li><strong>else if vs if</strong><span>смешение <code>else if</code> и независимых <code>if</code> — разный смысл, частая логическая ошибка.</span></li>
@@ -384,10 +313,19 @@
     <!-- 12. ИТОГИ -->
     <div class="card">
         <h2>12. Итоги и что дальше</h2>
-        <p><strong>Вывод:</strong> освоили <code>if</code>/<code>else if</code>/<code>else</code>, вложенные условия и ранний выход, <code>switch</code> с обязательным <code>break</code> и <code>default</code>, познакомились со switch-выражением и pattern matching. Главные навыки — правильный порядок условий и умение выбрать между <code>if</code> и <code>switch</code>.</p>
+        <p><strong>Вывод:</strong> освоили <code>if</code>/<code>else if</code>/<code>else</code>, вложенные условия и вариант без вложенности, <code>switch</code> с завершением ветвей и <code>default</code>, познакомились со switch-выражением и pattern matching. Главные навыки — правильный порядок условий и умение выбрать между <code>if</code> и <code>switch</code>.</p>
 
         <div class="quote-block">
             <strong>Следующая консультация</strong> — циклы (for, while, do-while, foreach, break/continue).
+        </div>
+    </div>
+
+    <div class="card">
+        <h2>Навигация</h2>
+        <div style="margin-top: 1rem; display:flex; gap: 0.8rem; flex-wrap: wrap;">
+            <a class="wiki-link" href="index.html">← На главную</a>
+            <a class="wiki-link" href="3.html" style="background:#2f2f3d; border:1px solid #3e3e52;">← Предыдущая</a>
+            <a class="wiki-link" href="5.html" style="background:#2f2f3d; border:1px solid #3e3e52;">Следующая консультация →</a>
         </div>
     </div>
 
@@ -397,6 +335,6 @@
 
 </div>
 
-<script src="script.js"></script>
+<script src="sidebar.js"></script>
 </body>
 </html>
