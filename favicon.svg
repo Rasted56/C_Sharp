@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3a2b5c"/>
+      <stop offset="1" stop-color="#121218"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="64" height="64" rx="14" fill="url(#bg)"/>
+  <rect x="3" y="3" width="58" height="58" rx="11.5"
+        fill="none" stroke="#A179DC" stroke-width="2" opacity="0.55"/>
+
+  <text x="32" y="42" text-anchor="middle"
+        font-family="Segoe UI, Arial, Helvetica, sans-serif"
+        font-size="30" font-weight="800" fill="#A179DC">C#</text>
+</svg>
