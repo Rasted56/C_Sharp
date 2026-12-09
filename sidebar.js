@@ -171,4 +171,7 @@
             }
         }
     });
+
+    // Сообщаем auth.js, что сайдбар готов (для блока аккаунта/админки).
+    document.dispatchEvent(new CustomEvent('sidebar:ready'));
 })();
