@@ -575,7 +575,7 @@ body {
 
 /* Появление карточек при прокрутке — включает IntersectionObserver */
 html.js .card {
-    opacity: 0;
+    opacity: 1;
     translate: 0 22px;
     pointer-events: none;
     transition:
