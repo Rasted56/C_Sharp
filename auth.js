@@ -434,19 +434,19 @@
         if (!state.configOk) {
             mount.innerHTML =
                 '<div class="card comments-card">' +
-                '<h2>???????????</h2>' +
-                '<p class="auth-note">??????????? ?????? ???????? ????? ????????? <code>firebase-config.js</code>.</p>' +
+                '<h2>Комментарии</h2>' +
+                '<p class="auth-note">Комментарии станут доступны после настройки <code>firebase-config.js</code>.</p>' +
                 '</div>';
             return;
         }
 
         mount.innerHTML =
             '<div class="card comments-card">' +
-            '<h2>???????????</h2>' +
-            '<p class="comments-sub">?????????? ????????????. ??????????? ????? ???? ?????????????.</p>' +
+            '<h2>Комментарии</h2>' +
+            '<p class="comments-sub">Обсуждение консультации. Комментарии видны всем пользователям.</p>' +
             '<div id="comment-form-wrap"></div>' +
             '<div id="comments-message" class="form-message" style="display:none;"></div>' +
-            '<div id="comments-list" class="comments-list"><div class="comments-empty">???????? ????????????...</div></div>' +
+            '<div id="comments-list" class="comments-list"><div class="comments-empty">Загрузка комментариев...</div></div>' +
             '</div>';
 
         renderCommentForm();
@@ -457,18 +457,18 @@
         var wrap = document.getElementById('comment-form-wrap');
         if (!wrap) return;
         if (!state.user) {
-            wrap.innerHTML = '<div class="comment-login-hint">????? ???????? ???????????, ??????? ? ??????? ????.</div>';
+            wrap.innerHTML = '<div class="comment-login-hint">Чтобы написать комментарий, войдите в аккаунт выше.</div>';
             return;
         }
         wrap.innerHTML =
             '<form id="comment-form" class="comment-form">' +
             '<div class="comment-form-head">' + avatarHtml(state.user, 'avatar-sm') +
-            '<div class="comment-form-meta"><strong>' + escapeHtml(state.user.login) + '</strong><span>??? ???????????</span></div>' +
+            '<div class="comment-form-meta"><strong>' + escapeHtml(state.user.login) + '</strong><span>Ваш комментарий</span></div>' +
             '</div>' +
-            '<textarea class="text-input comment-textarea" id="comment-text" rows="4" maxlength="2000" placeholder="???????? ???????????..." required></textarea>' +
+            '<textarea class="text-input comment-textarea" id="comment-text" rows="4" maxlength="2000" placeholder="Напишите комментарий..." required></textarea>' +
             '<div class="comment-form-actions">' +
             '<span class="comment-counter" id="comment-counter">0 / 2000</span>' +
-            '<button type="submit" class="btn-primary">?????????</button>' +
+            '<button type="submit" class="btn-primary">Отправить</button>' +
             '</div>' +
             '</form>';
 
@@ -483,8 +483,8 @@
                 e.preventDefault();
                 var msg = document.getElementById('comments-message');
                 var value = String(text.value || '').trim();
-                if (!value) { showMessage(msg, '??????????? ?? ????? ???? ??????.', 'error'); return; }
-                showMessage(msg, '??????????...', 'info');
+                if (!value) { showMessage(msg, 'Комментарий не может быть пустым.', 'error'); return; }
+                showMessage(msg, 'Отправляем...', 'info');
                 var payload = {
                     page: currentPageId(),
                     login: state.user.login,
@@ -498,10 +498,10 @@
                 state.db.collection(COMMENTS).add(payload).then(function () {
                     text.value = '';
                     counter.textContent = '0 / 2000';
-                    showMessage(msg, '??????????? ????????.', 'success');
-                    // ?????? ????????? ????????????? ????? onSnapshot.
+                    showMessage(msg, 'Комментарий добавлен.', 'success');
+                    // Список обновится автоматически через onSnapshot.
                 }).catch(function (err) {
-                    showMessage(msg, '??????: ' + (err.message || String(err)), 'error');
+                    showMessage(msg, 'Ошибка: ' + (err.message || String(err)), 'error');
                 });
             });
         }
@@ -513,7 +513,7 @@
         if (!list || !state.db) return;
 
         stopCommentsListener();
-        list.innerHTML = '<div class="comments-empty">???????? ????????????...</div>';
+        list.innerHTML = '<div class="comments-empty">Загрузка комментариев...</div>';
 
         state.commentsUnsubscribe = state.db.collection(COMMENTS)
             .where('page', '==', page)
@@ -532,7 +532,7 @@
                 renderCommentsList(items);
             }, function (err) {
                 list.innerHTML = '';
-                showMessage(msg, '?? ??????? ????????? ???????????: ' + (err.message || String(err)) + '. ????????? ????????? Firebase ? ??????? Firestore.', 'error');
+                showMessage(msg, 'Не удалось загрузить комментарии: ' + (err.message || String(err)) + '. Проверьте настройки Firebase и правила Firestore.', 'error');
             });
     }
 
@@ -540,7 +540,7 @@
         var list = document.getElementById('comments-list');
         if (!list) return;
         if (!items.length) {
-            list.innerHTML = '<div class="comments-empty">???? ??? ????????????. ?????? ??????.</div>';
+            list.innerHTML = '<div class="comments-empty">Пока нет комментариев. Будьте первым.</div>';
             return;
         }
 
@@ -567,13 +567,13 @@
             var canDelete = !!(owner || isAdmin());
             var canReply = !!state.user;
             var date = formatDate(item.createdAt);
-            var meta = escapeHtml(item.login || '????????????') + (normalizeLogin(item.loginKey || item.login) === ADMIN_LOGIN ? ' <span class="role-badge">admin</span>' : '');
+            var meta = escapeHtml(item.login || 'Пользователь') + (normalizeLogin(item.loginKey || item.login) === ADMIN_LOGIN ? ' <span class="role-badge">admin</span>' : '');
             var actions = '';
             if (canReply || canEdit || canDelete) {
                 actions = '<div class="comment-actions">' +
-                    (canReply ? '<button type="button" class="btn-ghost" data-comment-reply="' + escapeHtml(item.id) + '">????????</button>' : '') +
-                    (canEdit ? '<button type="button" class="btn-ghost" data-comment-edit="' + escapeHtml(item.id) + '">?????????????</button>' : '') +
-                    (canDelete ? '<button type="button" class="btn-ghost danger" data-comment-delete="' + escapeHtml(item.id) + '">???????</button>' : '') +
+                    (canReply ? '<button type="button" class="btn-ghost" data-comment-reply="' + escapeHtml(item.id) + '">Ответить</button>' : '') +
+                    (canEdit ? '<button type="button" class="btn-ghost" data-comment-edit="' + escapeHtml(item.id) + '">Редактировать</button>' : '') +
+                    (canDelete ? '<button type="button" class="btn-ghost danger" data-comment-delete="' + escapeHtml(item.id) + '">Удалить</button>' : '') +
                 '</div>';
             }
 
@@ -581,10 +581,10 @@
             if (item.parentId) {
                 var parent = byId[item.parentId];
                 if (parent && parent.login) {
-                    replyTo = '<div class="comment-reply-to">????? ??? <span>@' + escapeHtml(parent.login) + '</span></div>';
+                    replyTo = '<div class="comment-reply-to">Ответ для <span>@' + escapeHtml(parent.login) + '</span></div>';
                 } else {
-                    var deletedName = item.replyToLogin ? ('@' + escapeHtml(item.replyToLogin)) : '?????????';
-                    replyTo = '<div class="comment-reply-to">????? ?? <span>' + deletedName + '</span> ? <em>????????? ???????</em></div>';
+                    var deletedName = item.replyToLogin ? ('@' + escapeHtml(item.replyToLogin)) : 'сообщение';
+                    replyTo = '<div class="comment-reply-to">Ответ на <span>' + deletedName + '</span> · <em>Сообщение удалено</em></div>';
                 }
             }
 
@@ -614,11 +614,11 @@
             btn.addEventListener('click', function () {
                 var id = btn.getAttribute('data-comment-delete');
                 if (!id) return;
-                if (!confirm('??????? ????????????')) return;
+                if (!confirm('Удалить комментарий?')) return;
                 state.db.collection(COMMENTS).doc(id).delete().then(function () {
-                    // ?????? ????????? ????????????? ????? onSnapshot.
+                    // Список обновится автоматически через onSnapshot.
                 }).catch(function (err) {
-                    showMessage(document.getElementById('comments-message'), '?? ??????? ???????: ' + (err.message || String(err)), 'error');
+                    showMessage(document.getElementById('comments-message'), 'Не удалось удалить: ' + (err.message || String(err)), 'error');
                 });
             });
         });
@@ -655,8 +655,8 @@
             '<div class="comment-form-actions">' +
                 '<span></span>' +
                 '<div style="display:flex; gap:8px; flex-wrap:wrap;">' +
-                    '<button type="button" class="btn-secondary" data-edit-cancel="' + escapeHtml(item.id) + '">??????</button>' +
-                    '<button type="button" class="btn-primary" data-edit-save="' + escapeHtml(item.id) + '">?????????</button>' +
+                    '<button type="button" class="btn-secondary" data-edit-cancel="' + escapeHtml(item.id) + '">Отмена</button>' +
+                    '<button type="button" class="btn-primary" data-edit-save="' + escapeHtml(item.id) + '">Сохранить</button>' +
                 '</div>' +
             '</div>';
         wrap.querySelector('[data-edit-cancel]').addEventListener('click', function () {
@@ -665,21 +665,21 @@
         wrap.querySelector('[data-edit-save]').addEventListener('click', function () {
             var area = document.getElementById('comment-edit-area-' + item.id);
             var value = String(area.value || '').trim();
-            if (!value) { showMessage(document.getElementById('comments-message'), '??????????? ?? ????? ???? ??????.', 'error'); return; }
+            if (!value) { showMessage(document.getElementById('comments-message'), 'Комментарий не может быть пустым.', 'error'); return; }
             state.db.collection(COMMENTS).doc(item.id).update({
                 text: value,
                 updatedAt: firebase.firestore.FieldValue.serverTimestamp()
             }).then(function () {
-                // ?????? ????????? ????????????? ????? onSnapshot.
+                // Список обновится автоматически через onSnapshot.
             }).catch(function (err) {
-                showMessage(document.getElementById('comments-message'), '?? ??????? ?????????: ' + (err.message || String(err)), 'error');
+                showMessage(document.getElementById('comments-message'), 'Не удалось сохранить: ' + (err.message || String(err)), 'error');
             });
         });
     }
 
     function openReplyForm(item) {
         if (!state.user) {
-            showMessage(document.getElementById('comments-message'), '??????? ? ???????, ????? ????????.', 'error');
+            showMessage(document.getElementById('comments-message'), 'Войдите в аккаунт, чтобы ответить.', 'error');
             return;
         }
         var wrap = document.getElementById('reply-form-' + item.id);
@@ -693,13 +693,13 @@
         wrap.style.display = 'block';
         wrap.innerHTML =
             '<form class="reply-form" data-reply-form="' + escapeHtml(item.id) + '">' +
-                '<div class="reply-form-title">????? ??? <strong>@' + escapeHtml(item.login || '????????????') + '</strong></div>' +
-                '<textarea class="text-input comment-textarea" rows="3" maxlength="2000" placeholder="???????? ?????..." required></textarea>' +
+                '<div class="reply-form-title">Ответ для <strong>@' + escapeHtml(item.login || 'пользователь') + '</strong></div>' +
+                '<textarea class="text-input comment-textarea" rows="3" maxlength="2000" placeholder="Напишите ответ..." required></textarea>' +
                 '<div class="comment-form-actions">' +
                     '<span class="comment-counter" data-reply-counter="' + escapeHtml(item.id) + '">0 / 2000</span>' +
                     '<div style="display:flex; gap:8px; flex-wrap:wrap;">' +
-                        '<button type="button" class="btn-secondary" data-reply-cancel="' + escapeHtml(item.id) + '">??????</button>' +
-                        '<button type="submit" class="btn-primary">????????</button>' +
+                        '<button type="button" class="btn-secondary" data-reply-cancel="' + escapeHtml(item.id) + '">Отмена</button>' +
+                        '<button type="submit" class="btn-primary">Ответить</button>' +
                     '</div>' +
                 '</div>' +
             '</form>';
@@ -719,8 +719,8 @@
                 e.preventDefault();
                 var msg = document.getElementById('comments-message');
                 var value = String(textarea.value || '').trim();
-                if (!value) { showMessage(msg, '????? ?? ????? ???? ??????.', 'error'); return; }
-                showMessage(msg, '?????????? ?????...', 'info');
+                if (!value) { showMessage(msg, 'Ответ не может быть пустым.', 'error'); return; }
+                showMessage(msg, 'Отправляем ответ...', 'info');
                 var payload = {
                     page: currentPageId(),
                     login: state.user.login,
@@ -734,15 +734,16 @@
                 state.db.collection(COMMENTS).add(payload).then(function () {
                     wrap.style.display = 'none';
                     wrap.innerHTML = '';
-                    showMessage(msg, '????? ????????.', 'success');
-                    // ?????? ????????? ????????????? ????? onSnapshot.
+                    showMessage(msg, 'Ответ добавлен.', 'success');
+                    // Список обновится автоматически через onSnapshot.
                 }).catch(function (err) {
-                    showMessage(msg, '??????: ' + (err.message || String(err)), 'error');
+                    showMessage(msg, 'Ошибка: ' + (err.message || String(err)), 'error');
                 });
             });
         }
     }
 
+    // ---------- Профиль ----------
     function renderProfilePage() {
         var mount = document.getElementById('profile-root');
         if (!mount) return;
@@ -1058,6 +1059,7 @@
             });
         });
     }
+
     // ---------- Sidebar user block ----------
     function renderSidebarUser() {
         var nav = document.querySelector('.sidebar-nav');
