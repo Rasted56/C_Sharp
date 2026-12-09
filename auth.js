@@ -10,8 +10,16 @@
     var state = {
         db: null,
         user: null,
-        configOk: false
+        configOk: false,
+        commentsUnsubscribe: null
     };
+
+    function stopCommentsListener() {
+        if (typeof state.commentsUnsubscribe === 'function') {
+            state.commentsUnsubscribe();
+            state.commentsUnsubscribe = null;
+        }
+    }
 
     function onReady(fn) {
         if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fn);
@@ -73,7 +81,7 @@
         try {
             if (login) localStorage.setItem(SESSION_KEY, normalizeLogin(login));
             else localStorage.removeItem(SESSION_KEY);
-        } catch (e) {}
+        } catch (e) { }
     }
     function getSession() {
         try { return localStorage.getItem(SESSION_KEY) || ''; } catch (e) { return ''; }
@@ -187,8 +195,12 @@
     function logout() {
         state.user = null;
         setSession('');
+        stopCommentsListener();
         renderAuthPanel();
         renderComments();
+        renderProfilePage();
+        renderAdminPage();
+        renderSidebarUser();
         if (document.body) document.body.classList.remove('is-admin');
     }
     function updateCommentsAuthor(oldLogin, user) {
@@ -204,7 +216,7 @@
                 });
             });
             return batch.commit();
-        }).catch(function () {});
+        }).catch(function () { });
     }
     function updateProfile(newLogin, newPassword, newAvatar) {
         if (!state.user) return Promise.reject(new Error('Сначала войдите в аккаунт.'));
@@ -222,7 +234,7 @@
 
         function saveTo(id, payload) {
             return state.db.collection(USERS).doc(id).set(payload, { merge: true }).then(function () {
-                if (oldId !== id) return state.db.collection(USERS).doc(oldId).delete().catch(function () {});
+                if (oldId !== id) return state.db.collection(USERS).doc(oldId).delete().catch(function () { });
             }).then(function () {
                 return updateCommentsAuthor(oldId, payload);
             }).then(function () {
@@ -294,27 +306,27 @@
         if (!state.configOk) {
             mount.innerHTML =
                 '<div class="card auth-card">' +
-                    '<h2>Аккаунт</h2>' +
-                    '<p class="auth-note">Firebase не настроен. Откройте <code>firebase-config.js</code> и вставьте настройки проекта, чтобы включить регистрацию и комментарии.</p>' +
+                '<h2>Аккаунт</h2>' +
+                '<p class="auth-note">Firebase не настроен. Откройте <code>firebase-config.js</code> и вставьте настройки проекта, чтобы включить регистрацию и комментарии.</p>' +
                 '</div>';
             return;
         }
         if (state.user) {
             mount.innerHTML =
                 '<div class="card auth-card">' +
-                    '<h2>Аккаунт</h2>' +
-                    '<div class="auth-user-row">' +
-                        avatarHtml(state.user, 'avatar-lg') +
-                        '<div class="auth-user-meta">' +
-                            '<div class="auth-user-name">' + escapeHtml(state.user.login) + (isAdmin() ? ' <span class="role-badge">admin</span>' : '') + '</div>' +
-                            '<div class="auth-user-sub">Вы вошли в аккаунт. Сессия сохранится на этом устройстве.</div>' +
-                        '</div>' +
-                    '</div>' +
-                    '<div class="auth-actions">' +
-                        '<a class="wiki-link" href="profile.html">Профиль</a>' +
-                        (isAdmin() ? '<a class="wiki-link" href="admin.html">Управление аккаунтами</a>' : '') +
-                        '<button type="button" class="btn-secondary" id="logout-btn">Выйти</button>' +
-                    '</div>' +
+                '<h2>Аккаунт</h2>' +
+                '<div class="auth-user-row">' +
+                avatarHtml(state.user, 'avatar-lg') +
+                '<div class="auth-user-meta">' +
+                '<div class="auth-user-name">' + escapeHtml(state.user.login) + (isAdmin() ? ' <span class="role-badge">admin</span>' : '') + '</div>' +
+                '<div class="auth-user-sub">Вы вошли в аккаунт. Сессия сохранится на этом устройстве.</div>' +
+                '</div>' +
+                '</div>' +
+                '<div class="auth-actions">' +
+                '<a class="wiki-link" href="profile.html">Профиль</a>' +
+                (isAdmin() ? '<a class="wiki-link" href="admin.html">Управление аккаунтами</a>' : '') +
+                '<button type="button" class="btn-secondary" id="logout-btn">Выйти</button>' +
+                '</div>' +
                 '</div>';
             var logoutBtn = document.getElementById('logout-btn');
             if (logoutBtn) logoutBtn.addEventListener('click', logout);
@@ -323,25 +335,25 @@
 
         mount.innerHTML =
             '<div class="card auth-card">' +
-                '<h2>Аккаунт</h2>' +
-                '<p class="auth-note">Войдите или зарегистрируйтесь, чтобы оставлять комментарии. После входа аккаунт сохранится на этом устройстве.</p>' +
-                '<div class="auth-tabs">' +
-                    '<button type="button" class="auth-tab active" data-auth-tab="login">Вход</button>' +
-                    '<button type="button" class="auth-tab" data-auth-tab="register">Регистрация</button>' +
-                '</div>' +
-                '<div id="auth-message" class="form-message" style="display:none;"></div>' +
-                '<form id="login-form" class="auth-form">' +
-                    '<label class="field"><span>Логин</span><input class="text-input" name="login" autocomplete="username" required></label>' +
-                    '<label class="field"><span>Пароль</span><input class="text-input" name="password" type="password" autocomplete="current-password" required></label>' +
-                    '<button type="submit" class="btn-primary">Войти</button>' +
-                '</form>' +
-                '<form id="register-form" class="auth-form" style="display:none;">' +
-                    '<label class="field"><span>Логин</span><input class="text-input" name="login" autocomplete="username" minlength="3" required></label>' +
-                    '<label class="field"><span>Пароль</span><input class="text-input" name="password" type="password" autocomplete="new-password" minlength="4" required></label>' +
-                    '<label class="field"><span>Аватарка (необязательно)</span><input class="text-input" name="avatar" type="file" accept="image/*"></label>' +
-                    '<div class="auth-avatar-preview" id="register-avatar-preview"></div>' +
-                    '<button type="submit" class="btn-primary">Создать аккаунт</button>' +
-                '</form>' +
+            '<h2>Аккаунт</h2>' +
+            '<p class="auth-note">Войдите или зарегистрируйтесь, чтобы оставлять комментарии. После входа аккаунт сохранится на этом устройстве.</p>' +
+            '<div class="auth-tabs">' +
+            '<button type="button" class="auth-tab active" data-auth-tab="login">Вход</button>' +
+            '<button type="button" class="auth-tab" data-auth-tab="register">Регистрация</button>' +
+            '</div>' +
+            '<div id="auth-message" class="form-message" style="display:none;"></div>' +
+            '<form id="login-form" class="auth-form">' +
+            '<label class="field"><span>Логин</span><input class="text-input" name="login" autocomplete="username" required></label>' +
+            '<label class="field"><span>Пароль</span><input class="text-input" name="password" type="password" autocomplete="current-password" required></label>' +
+            '<button type="submit" class="btn-primary">Войти</button>' +
+            '</form>' +
+            '<form id="register-form" class="auth-form" style="display:none;">' +
+            '<label class="field"><span>Логин</span><input class="text-input" name="login" autocomplete="username" minlength="3" required></label>' +
+            '<label class="field"><span>Пароль</span><input class="text-input" name="password" type="password" autocomplete="new-password" minlength="4" required></label>' +
+            '<label class="field"><span>Аватарка (необязательно)</span><input class="text-input" name="avatar" type="file" accept="image/*"></label>' +
+            '<div class="auth-avatar-preview" id="register-avatar-preview"></div>' +
+            '<button type="submit" class="btn-primary">Создать аккаунт</button>' +
+            '</form>' +
             '</div>';
 
         var tabs = mount.querySelectorAll('[data-auth-tab]');
@@ -414,19 +426,19 @@
         if (!state.configOk) {
             mount.innerHTML =
                 '<div class="card comments-card">' +
-                    '<h2>Комментарии</h2>' +
-                    '<p class="auth-note">Комментарии станут доступны после настройки <code>firebase-config.js</code>.</p>' +
+                '<h2>Комментарии</h2>' +
+                '<p class="auth-note">Комментарии станут доступны после настройки <code>firebase-config.js</code>.</p>' +
                 '</div>';
             return;
         }
 
         mount.innerHTML =
             '<div class="card comments-card">' +
-                '<h2>Комментарии</h2>' +
-                '<p class="comments-sub">Обсуждение консультации. Комментарии видны всем пользователям.</p>' +
-                '<div id="comment-form-wrap"></div>' +
-                '<div id="comments-message" class="form-message" style="display:none;"></div>' +
-                '<div id="comments-list" class="comments-list"><div class="comments-empty">Загрузка комментариев...</div></div>' +
+            '<h2>Комментарии</h2>' +
+            '<p class="comments-sub">Обсуждение консультации. Комментарии видны всем пользователям.</p>' +
+            '<div id="comment-form-wrap"></div>' +
+            '<div id="comments-message" class="form-message" style="display:none;"></div>' +
+            '<div id="comments-list" class="comments-list"><div class="comments-empty">Загрузка комментариев...</div></div>' +
             '</div>';
 
         renderCommentForm();
@@ -442,14 +454,14 @@
         }
         wrap.innerHTML =
             '<form id="comment-form" class="comment-form">' +
-                '<div class="comment-form-head">' + avatarHtml(state.user, 'avatar-sm') +
-                    '<div class="comment-form-meta"><strong>' + escapeHtml(state.user.login) + '</strong><span>Ваш комментарий</span></div>' +
-                '</div>' +
-                '<textarea class="text-input comment-textarea" id="comment-text" rows="4" maxlength="2000" placeholder="Напишите комментарий..." required></textarea>' +
-                '<div class="comment-form-actions">' +
-                    '<span class="comment-counter" id="comment-counter">0 / 2000</span>' +
-                    '<button type="submit" class="btn-primary">Отправить</button>' +
-                '</div>' +
+            '<div class="comment-form-head">' + avatarHtml(state.user, 'avatar-sm') +
+            '<div class="comment-form-meta"><strong>' + escapeHtml(state.user.login) + '</strong><span>Ваш комментарий</span></div>' +
+            '</div>' +
+            '<textarea class="text-input comment-textarea" id="comment-text" rows="4" maxlength="2000" placeholder="Напишите комментарий..." required></textarea>' +
+            '<div class="comment-form-actions">' +
+            '<span class="comment-counter" id="comment-counter">0 / 2000</span>' +
+            '<button type="submit" class="btn-primary">Отправить</button>' +
+            '</div>' +
             '</form>';
 
         var form = document.getElementById('comment-form');
@@ -477,7 +489,7 @@
                     text.value = '';
                     counter.textContent = '0 / 2000';
                     showMessage(msg, 'Комментарий добавлен.', 'success');
-                    loadComments(currentPageId());
+                    // ?????? ????????? ????????????? ????? onSnapshot.
                 }).catch(function (err) {
                     showMessage(msg, 'Ошибка: ' + (err.message || String(err)), 'error');
                 });
@@ -488,25 +500,30 @@
     function loadComments(page) {
         var list = document.getElementById('comments-list');
         var msg = document.getElementById('comments-message');
-        if (!list) return;
+        if (!list || !state.db) return;
+
+        stopCommentsListener();
         list.innerHTML = '<div class="comments-empty">Загрузка комментариев...</div>';
-        state.db.collection(COMMENTS).where('page', '==', page).get().then(function (snap) {
-            var items = [];
-            snap.forEach(function (doc) {
-                var data = doc.data() || {};
-                data.id = doc.id;
-                items.push(data);
+
+        state.commentsUnsubscribe = state.db.collection(COMMENTS)
+            .where('page', '==', page)
+            .onSnapshot(function (snap) {
+                var items = [];
+                snap.forEach(function (doc) {
+                    var data = doc.data() || {};
+                    data.id = doc.id;
+                    items.push(data);
+                });
+                items.sort(function (a, b) {
+                    var ta = a.createdAt && a.createdAt.toMillis ? a.createdAt.toMillis() : 0;
+                    var tb = b.createdAt && b.createdAt.toMillis ? b.createdAt.toMillis() : 0;
+                    return ta - tb;
+                });
+                renderCommentsList(items);
+            }, function (err) {
+                list.innerHTML = '';
+                showMessage(msg, 'Не удалось загрузить комментарии: ' + (err.message || String(err)) + '. Проверьте настройки Firebase и правила Firestore.', 'error');
             });
-            items.sort(function (a, b) {
-                var ta = a.createdAt && a.createdAt.toMillis ? a.createdAt.toMillis() : 0;
-                var tb = b.createdAt && b.createdAt.toMillis ? b.createdAt.toMillis() : 0;
-                return ta - tb;
-            });
-            renderCommentsList(items);
-        }).catch(function (err) {
-            list.innerHTML = '';
-            showMessage(msg, 'Не удалось загрузить комментарии: ' + (err.message || String(err)) + '. Проверьте настройки Firebase и правила Firestore.', 'error');
-        });
     }
 
     function renderCommentsList(items) {
@@ -527,19 +544,19 @@
                 actions = '<div class="comment-actions">' +
                     (canEdit ? '<button type="button" class="btn-ghost" data-comment-edit="' + escapeHtml(item.id) + '">Редактировать</button>' : '') +
                     (canDelete ? '<button type="button" class="btn-ghost danger" data-comment-delete="' + escapeHtml(item.id) + '">Удалить</button>' : '') +
-                '</div>';
+                    '</div>';
             }
             return (
                 '<article class="comment" data-comment-id="' + escapeHtml(item.id) + '">' +
-                    '<div class="comment-avatar">' + avatarHtml({ login: item.login, avatar: item.avatar }, 'avatar-sm') + '</div>' +
-                    '<div class="comment-body">' +
-                        '<div class="comment-head">' +
-                            '<div class="comment-meta">' + meta + (date ? ' <span class="comment-date">' + escapeHtml(date) + '</span>' : '') + '</div>' +
-                            actions +
-                        '</div>' +
-                        '<div class="comment-text" id="comment-text-' + escapeHtml(item.id) + '">' + escapeHtml(item.text || '').replace(/\n/g, '<br>') + '</div>' +
-                        '<div class="comment-edit-wrap" id="comment-edit-' + escapeHtml(item.id) + '" style="display:none;"></div>' +
-                    '</div>' +
+                '<div class="comment-avatar">' + avatarHtml({ login: item.login, avatar: item.avatar }, 'avatar-sm') + '</div>' +
+                '<div class="comment-body">' +
+                '<div class="comment-head">' +
+                '<div class="comment-meta">' + meta + (date ? ' <span class="comment-date">' + escapeHtml(date) + '</span>' : '') + '</div>' +
+                actions +
+                '</div>' +
+                '<div class="comment-text" id="comment-text-' + escapeHtml(item.id) + '">' + escapeHtml(item.text || '').replace(/\n/g, '<br>') + '</div>' +
+                '<div class="comment-edit-wrap" id="comment-edit-' + escapeHtml(item.id) + '" style="display:none;"></div>' +
+                '</div>' +
                 '</article>'
             );
         }).join('');
@@ -550,7 +567,7 @@
                 if (!id) return;
                 if (!confirm('Удалить комментарий?')) return;
                 state.db.collection(COMMENTS).doc(id).delete().then(function () {
-                    loadComments(currentPageId());
+                    // ?????? ????????? ????????????? ????? onSnapshot.
                 }).catch(function (err) {
                     showMessage(document.getElementById('comments-message'), 'Не удалось удалить: ' + (err.message || String(err)), 'error');
                 });
@@ -578,11 +595,11 @@
         wrap.innerHTML =
             '<textarea class="text-input comment-textarea" id="comment-edit-area-' + escapeHtml(item.id) + '" rows="4" maxlength="2000">' + escapeHtml(item.text || '') + '</textarea>' +
             '<div class="comment-form-actions">' +
-                '<span></span>' +
-                '<div style="display:flex; gap:8px; flex-wrap:wrap;">' +
-                    '<button type="button" class="btn-secondary" data-edit-cancel="' + escapeHtml(item.id) + '">Отмена</button>' +
-                    '<button type="button" class="btn-primary" data-edit-save="' + escapeHtml(item.id) + '">Сохранить</button>' +
-                '</div>' +
+            '<span></span>' +
+            '<div style="display:flex; gap:8px; flex-wrap:wrap;">' +
+            '<button type="button" class="btn-secondary" data-edit-cancel="' + escapeHtml(item.id) + '">Отмена</button>' +
+            '<button type="button" class="btn-primary" data-edit-save="' + escapeHtml(item.id) + '">Сохранить</button>' +
+            '</div>' +
             '</div>';
         wrap.querySelector('[data-edit-cancel]').addEventListener('click', function () {
             wrap.style.display = 'none'; wrap.innerHTML = ''; textEl.style.display = '';
@@ -595,7 +612,7 @@
                 text: value,
                 updatedAt: firebase.firestore.FieldValue.serverTimestamp()
             }).then(function () {
-                loadComments(currentPageId());
+                // ?????? ????????? ????????????? ????? onSnapshot.
             }).catch(function (err) {
                 showMessage(document.getElementById('comments-message'), 'Не удалось сохранить: ' + (err.message || String(err)), 'error');
             });
@@ -612,33 +629,33 @@
         if (!state.user) {
             mount.innerHTML =
                 '<div class="card">' +
-                    '<h2>Профиль</h2>' +
-                    '<p class="auth-note">Вы не вошли в аккаунт. Войдите или зарегистрируйтесь на любой странице консультации.</p>' +
-                    '<div style="margin-top:1rem;"><a class="wiki-link" href="index.html">← На главную</a></div>' +
+                '<h2>Профиль</h2>' +
+                '<p class="auth-note">Вы не вошли в аккаунт. Войдите или зарегистрируйтесь на любой странице консультации.</p>' +
+                '<div style="margin-top:1rem;"><a class="wiki-link" href="index.html">← На главную</a></div>' +
                 '</div>';
             return;
         }
 
         mount.innerHTML =
             '<div class="card profile-card">' +
-                '<h2>Профиль</h2>' +
-                '<div class="profile-head">' +
-                    '<div id="profile-avatar-preview">' + avatarHtml(state.user, 'avatar-xl') + '</div>' +
-                    '<div class="profile-head-meta">' +
-                        '<div class="profile-name">' + escapeHtml(state.user.login) + (isAdmin() ? ' <span class="role-badge">admin</span>' : '') + '</div>' +
-                        '<p class="auth-note">Здесь можно изменить логин, пароль и аватарку. После сохранения данные обновятся в комментариях.</p>' +
-                    '</div>' +
-                '</div>' +
-                '<div id="profile-message" class="form-message" style="display:none;"></div>' +
-                '<form id="profile-form" class="auth-form profile-form">' +
-                    '<label class="field"><span>Логин</span><input class="text-input" name="login" value="' + escapeHtml(state.user.login) + '" minlength="3" required></label>' +
-                    '<label class="field"><span>Новый пароль</span><input class="text-input" name="password" type="password" value="' + escapeHtml(state.user.password || '') + '" minlength="4" required></label>' +
-                    '<label class="field"><span>Новая аватарка (необязательно)</span><input class="text-input" name="avatar" type="file" accept="image/*"></label>' +
-                    '<div class="profile-form-actions">' +
-                        '<button type="submit" class="btn-primary">Сохранить изменения</button>' +
-                        '<button type="button" class="btn-secondary" id="profile-logout">Выйти из аккаунта</button>' +
-                    '</div>' +
-                '</form>' +
+            '<h2>Профиль</h2>' +
+            '<div class="profile-head">' +
+            '<div id="profile-avatar-preview">' + avatarHtml(state.user, 'avatar-xl') + '</div>' +
+            '<div class="profile-head-meta">' +
+            '<div class="profile-name">' + escapeHtml(state.user.login) + (isAdmin() ? ' <span class="role-badge">admin</span>' : '') + '</div>' +
+            '<p class="auth-note">Здесь можно изменить логин, пароль и аватарку. После сохранения данные обновятся в комментариях.</p>' +
+            '</div>' +
+            '</div>' +
+            '<div id="profile-message" class="form-message" style="display:none;"></div>' +
+            '<form id="profile-form" class="auth-form profile-form">' +
+            '<label class="field"><span>Логин</span><input class="text-input" name="login" value="' + escapeHtml(state.user.login) + '" minlength="3" required></label>' +
+            '<label class="field"><span>Новый пароль</span><input class="text-input" name="password" type="password" value="' + escapeHtml(state.user.password || '') + '" minlength="4" required></label>' +
+            '<label class="field"><span>Новая аватарка (необязательно)</span><input class="text-input" name="avatar" type="file" accept="image/*"></label>' +
+            '<div class="profile-form-actions">' +
+            '<button type="submit" class="btn-primary">Сохранить изменения</button>' +
+            '<button type="button" class="btn-secondary" id="profile-logout">Выйти из аккаунта</button>' +
+            '</div>' +
+            '</form>' +
             '</div>';
 
         var form = document.getElementById('profile-form');
@@ -693,28 +710,28 @@
         if (!state.user || !isAdmin()) {
             mount.innerHTML =
                 '<div class="card">' +
-                    '<h2>Доступ ограничен</h2>' +
-                    '<p class="auth-note">Эта страница доступна только администратору. Войдите под аккаунтом <code>admin</code>.</p>' +
-                    '<div style="margin-top:1rem; display:flex; gap:0.8rem; flex-wrap:wrap;">' +
-                        '<a class="wiki-link" href="index.html">← На главную</a>' +
-                        '<a class="wiki-link" href="profile.html">Профиль</a>' +
-                    '</div>' +
+                '<h2>Доступ ограничен</h2>' +
+                '<p class="auth-note">Эта страница доступна только администратору. Войдите под аккаунтом <code>admin</code>.</p>' +
+                '<div style="margin-top:1rem; display:flex; gap:0.8rem; flex-wrap:wrap;">' +
+                '<a class="wiki-link" href="index.html">← На главную</a>' +
+                '<a class="wiki-link" href="profile.html">Профиль</a>' +
+                '</div>' +
                 '</div>';
             return;
         }
 
         mount.innerHTML =
             '<div class="card">' +
-                '<h2>Управление аккаунтами</h2>' +
-                '<p class="auth-note">Администратор может просматривать аккаунты, менять логин/пароль, сбрасывать аватар и удалять пользователей. Пароли отображаются, потому что это простой учебный вариант.</p>' +
-                '<div id="admin-message" class="form-message" style="display:none;"></div>' +
-                '<div id="admin-users" class="admin-users"><div class="comments-empty">Загрузка аккаунтов...</div></div>' +
+            '<h2>Управление аккаунтами</h2>' +
+            '<p class="auth-note">Администратор может просматривать аккаунты, менять логин/пароль, сбрасывать аватар и удалять пользователей. Пароли отображаются, потому что это простой учебный вариант.</p>' +
+            '<div id="admin-message" class="form-message" style="display:none;"></div>' +
+            '<div id="admin-users" class="admin-users"><div class="comments-empty">Загрузка аккаунтов...</div></div>' +
             '</div>' +
             '<div class="card">' +
-                '<h2>Все комментарии</h2>' +
-                '<p class="auth-note">Список комментариев со всех консультаций. Можно открыть консультацию или удалить комментарий.</p>' +
-                '<div id="admin-comments-message" class="form-message" style="display:none;"></div>' +
-                '<div id="admin-comments" class="admin-comments"><div class="comments-empty">Загрузка комментариев...</div></div>' +
+            '<h2>Все комментарии</h2>' +
+            '<p class="auth-note">Список комментариев со всех консультаций. Можно открыть консультацию или удалить комментарий.</p>' +
+            '<div id="admin-comments-message" class="form-message" style="display:none;"></div>' +
+            '<div id="admin-comments" class="admin-comments"><div class="comments-empty">Загрузка комментариев...</div></div>' +
             '</div>';
 
         loadAdminUsers();
@@ -755,22 +772,22 @@
             var isMainAdmin = normalizeLogin(u.login) === ADMIN_LOGIN;
             return (
                 '<div class="admin-user-row" data-user-id="' + escapeHtml(id) + '">' +
-                    '<div class="admin-user-main">' +
-                        avatarHtml(u, 'avatar-md') +
-                        '<div class="admin-user-meta">' +
-                            '<div class="admin-user-name">' + escapeHtml(u.login) + (isMainAdmin ? ' <span class="role-badge">admin</span>' : '') + '</div>' +
-                            '<div class="admin-user-sub">ID: ' + escapeHtml(id) + '</div>' +
-                        '</div>' +
-                    '</div>' +
-                    '<div class="admin-user-fields">' +
-                        '<label class="field"><span>Логин</span><input class="text-input" data-admin-login="' + escapeHtml(id) + '" value="' + escapeHtml(u.login) + '" ' + (isMainAdmin ? 'disabled' : '') + '></label>' +
-                        '<label class="field"><span>Пароль</span><input class="text-input" data-admin-pass="' + escapeHtml(id) + '" value="' + escapeHtml(u.password || '') + '"></label>' +
-                    '</div>' +
-                    '<div class="admin-user-actions">' +
-                        '<button type="button" class="btn-secondary" data-admin-save="' + escapeHtml(id) + '">Сохранить</button>' +
-                        (!isMainAdmin ? '<button type="button" class="btn-ghost" data-admin-avatar="' + escapeHtml(id) + '">Сбросить аватар</button>' : '') +
-                        (!isMainAdmin ? '<button type="button" class="btn-ghost danger" data-admin-delete="' + escapeHtml(id) + '">Удалить</button>' : '') +
-                    '</div>' +
+                '<div class="admin-user-main">' +
+                avatarHtml(u, 'avatar-md') +
+                '<div class="admin-user-meta">' +
+                '<div class="admin-user-name">' + escapeHtml(u.login) + (isMainAdmin ? ' <span class="role-badge">admin</span>' : '') + '</div>' +
+                '<div class="admin-user-sub">ID: ' + escapeHtml(id) + '</div>' +
+                '</div>' +
+                '</div>' +
+                '<div class="admin-user-fields">' +
+                '<label class="field"><span>Логин</span><input class="text-input" data-admin-login="' + escapeHtml(id) + '" value="' + escapeHtml(u.login) + '" ' + (isMainAdmin ? 'disabled' : '') + '></label>' +
+                '<label class="field"><span>Пароль</span><input class="text-input" data-admin-pass="' + escapeHtml(id) + '" value="' + escapeHtml(u.password || '') + '"></label>' +
+                '</div>' +
+                '<div class="admin-user-actions">' +
+                '<button type="button" class="btn-secondary" data-admin-save="' + escapeHtml(id) + '">Сохранить</button>' +
+                (!isMainAdmin ? '<button type="button" class="btn-ghost" data-admin-avatar="' + escapeHtml(id) + '">Сбросить аватар</button>' : '') +
+                (!isMainAdmin ? '<button type="button" class="btn-ghost danger" data-admin-delete="' + escapeHtml(id) + '">Удалить</button>' : '') +
+                '</div>' +
                 '</div>'
             );
         }).join('');
@@ -889,18 +906,18 @@
         wrap.innerHTML = items.map(function (item) {
             return (
                 '<div class="admin-comment-row">' +
-                    '<div class="admin-comment-main">' +
-                        '<div class="admin-comment-meta">' +
-                            '<strong>' + escapeHtml(item.login || 'Пользователь') + '</strong>' +
-                            '<span class="comment-date">' + escapeHtml(pageTitle(item.page)) + '</span>' +
-                            (item.createdAt ? '<span class="comment-date">' + escapeHtml(formatDate(item.createdAt)) + '</span>' : '') +
-                        '</div>' +
-                        '<div class="admin-comment-text">' + escapeHtml(item.text || '').replace(/\n/g, '<br>') + '</div>' +
-                    '</div>' +
-                    '<div class="admin-comment-actions">' +
-                        '<a class="btn-secondary" href="' + escapeHtml(item.page || 'index.html') + '#comments-root">Открыть</a>' +
-                        '<button type="button" class="btn-ghost danger" data-admin-del-comment="' + escapeHtml(item.id) + '">Удалить</button>' +
-                    '</div>' +
+                '<div class="admin-comment-main">' +
+                '<div class="admin-comment-meta">' +
+                '<strong>' + escapeHtml(item.login || 'Пользователь') + '</strong>' +
+                '<span class="comment-date">' + escapeHtml(pageTitle(item.page)) + '</span>' +
+                (item.createdAt ? '<span class="comment-date">' + escapeHtml(formatDate(item.createdAt)) + '</span>' : '') +
+                '</div>' +
+                '<div class="admin-comment-text">' + escapeHtml(item.text || '').replace(/\n/g, '<br>') + '</div>' +
+                '</div>' +
+                '<div class="admin-comment-actions">' +
+                '<a class="btn-secondary" href="' + escapeHtml(item.page || 'index.html') + '#comments-root">Открыть</a>' +
+                '<button type="button" class="btn-ghost danger" data-admin-del-comment="' + escapeHtml(item.id) + '">Удалить</button>' +
+                '</div>' +
                 '</div>'
             );
         }).join('');
@@ -965,10 +982,10 @@
         var aria = ariaLabel || String(labelHtml).replace(/<[^>]*>/g, '');
         return '<div class="nav-item">' +
             '<a href="' + href + '" aria-label="' + escapeHtml(aria) + '" title="' + escapeHtml(aria) + '">' +
-                iconHtml +
-                '<span>' + labelHtml + '</span>' +
+            iconHtml +
+            '<span>' + labelHtml + '</span>' +
             '</a>' +
-        '</div>';
+            '</div>';
     }
 
     function markActiveSidebarLinks() {
